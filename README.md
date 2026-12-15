@@ -39,11 +39,35 @@ SIMASEC streamlines day-to-day security operations for security service provider
 
 ## 📸 Screenshots
 
-### Login Page
-![Login Page](screenshots/login.png)
+### 1. Login Page
+![Login Page](UIUX%20SIMASEC/01_Auth_Dashboard/01_Login.png)
 
-### Dashboard Page
-![Dashboard Page](screenshots/dashboard.png)
+### 2. Operational Dashboard
+![Operational Dashboard](UIUX%20SIMASEC/01_Auth_Dashboard/02_Dashboard.png)
+
+### 3. Data Security
+![Data Security](UIUX%20SIMASEC/02_MasterData/03_DataSecurity.png)
+
+### 4. Penilaian Kompetensi
+![Penilaian Kompetensi](UIUX%20SIMASEC/02_MasterData/06_PenilaianKompetensi.png)
+
+### 5. Kriteria SPK
+![Kriteria SPK](UIUX%20SIMASEC/02_MasterData/19_KriteriaSpk.png)
+
+### 6. Rekomendasi Penempatan (SPK SAW)
+![Rekomendasi Penempatan](UIUX%20SIMASEC/03_Operasional/25_RekomendasiPenempatan.png)
+
+### 7. Jadwal Shift
+![Jadwal Shift](UIUX%20SIMASEC/03_Operasional/26_Jadwal.png)
+
+### 8. Absensi Harian
+![Absensi Harian](UIUX%20SIMASEC/03_Operasional/29_Absensi.png)
+
+### 9. Kontrak Kerja
+![Kontrak Kerja](UIUX%20SIMASEC/04_Dokumen/38_Kontrak.png)
+
+### 10. Pusat Laporan
+![Pusat Laporan](UIUX%20SIMASEC/05_Laporan/41_LaporanHub.png)
 
 ---
 
@@ -97,6 +121,7 @@ SIMASEC/
 │   └── migrations/                  # SQL migration scripts (01–05)
 ├── foto_profil/                     # Security personnel profile photos
 ├── logo_perusahaan/                 # Company logo assets
+├── UIUX SIMASEC/                    # UI/UX application screenshots (49 pages)
 ├── src/
 │   ├── main/
 │   │   ├── java/
