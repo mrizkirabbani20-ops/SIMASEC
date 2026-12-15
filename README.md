@@ -93,6 +93,7 @@ mvn clean javafx:run
 ```text
 SIMASEC/
 ├── database/
+│   ├── simasec.sql                  # Full database schema & seed SQL dump
 │   └── migrations/                  # SQL migration scripts (01–05)
 ├── foto_profil/                     # Security personnel profile photos
 ├── logo_perusahaan/                 # Company logo assets
@@ -142,15 +143,17 @@ You can override these defaults using environment variables or Java system prope
 | Username | `SIMASEC_DB_USER` | `simasec.db.user` |
 | Password | `SIMASEC_DB_PASSWORD` | `simasec.db.password` |
 
-### SQL Migrations
-Incremental SQL migration scripts are located in `database/migrations/`:
-1. `01_create_and_migrate_detail_skala_kriteria.sql`
-2. `02_drop_legacy_skala_penilaian_column.sql`
-3. `03_create_and_migrate_standar_area_kriteria.sql`
-4. `04_create_users_and_audit_log.sql`
-5. `05_create_system_settings.sql`
-
-Import the base schema into your `simasec` database and run any required migration scripts in numerical order via MySQL CLI or phpMyAdmin before starting the application.
+### Database Import & Migrations
+1. Create a MySQL database named `simasec` and import `database/simasec.sql` via MySQL CLI or phpMyAdmin:
+   ```bash
+   mysql -u root -p simasec < database/simasec.sql
+   ```
+2. If upgrading an existing schema, incremental SQL migration scripts are located in `database/migrations/`:
+   1. `01_create_and_migrate_detail_skala_kriteria.sql`
+   2. `02_drop_legacy_skala_penilaian_column.sql`
+   3. `03_create_and_migrate_standar_area_kriteria.sql`
+   4. `04_create_users_and_audit_log.sql`
+   5. `05_create_system_settings.sql`
 
 ---
 
