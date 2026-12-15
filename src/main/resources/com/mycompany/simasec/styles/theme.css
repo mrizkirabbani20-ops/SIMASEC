@@ -1,0 +1,55 @@
+/* ==========================================================================
+   SIMASEC Design System — Theme Tokens (Light Enterprise Palette)
+   Adapted from SIMASEC NEW UI Tailwind Specification
+   ========================================================================== */
+
+.root {
+    /* Brand & Primary */
+    -simasec-primary: #00122B;
+    -simasec-primary-container: #0F2747;
+    -simasec-on-primary: #FFFFFF;
+    -simasec-on-primary-container: #D5E3FF;
+
+    /* Secondary & Accent */
+    -simasec-secondary: #325F9E;
+    -simasec-on-secondary: #FFFFFF;
+    -simasec-secondary-container: #D6E3FF;
+    -simasec-on-secondary-container: #001B3D;
+    -simasec-tertiary: #003FA3;
+    -simasec-tertiary-container: #DAE2FF;
+
+    /* Background & Surfaces (Tonal Elevation) */
+    -simasec-bg: #F9F9FF;
+    -simasec-surface: #FFFFFF;
+    -simasec-surface-low: #F0F3FF;
+    -simasec-surface-container: #E8EEFF;
+    -simasec-surface-high: #DFE8FF;
+    -simasec-surface-highest: #D9E3FB;
+
+    /* Outlines / Borders */
+    -simasec-outline: #74777F;
+    -simasec-outline-variant: #C4C6CF;
+
+    /* Text */
+    -simasec-text: #111C2D;
+    -simasec-text-muted: #44474E;
+    -simasec-text-subtle: #64748B;
+
+    /* Semantic Status */
+    -simasec-success: #006D3D;
+    -simasec-success-bg: #C2FFD2;
+    -simasec-success-text: #00210F;
+
+    -simasec-warning: #9A4600;
+    -simasec-warning-bg: #FFDBC9;
+    -simasec-warning-text: #321200;
+
+    -simasec-error: #BC140D;
+    -simasec-error-bg: #FFDAD5;
+    -simasec-error-text: #410000;
+
+    -fx-font-family: "Segoe UI", "Inter", "Commissioner", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -simasec-bg;
+    -fx-text-fill: -simasec-text;
+}

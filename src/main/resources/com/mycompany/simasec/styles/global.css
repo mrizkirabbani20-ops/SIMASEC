@@ -1,0 +1,294 @@
+/* ==========================================================================
+   SIMASEC Design System — Global Controls & Typography
+   ========================================================================== */
+
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -simasec-text;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: -simasec-text-muted;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -simasec-text;
+}
+
+.section-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: -simasec-text-muted;
+}
+
+.mono-text {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 13px;
+}
+
+/* ScrollPane */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 0px;
+    -fx-min-width: 0px;
+    -fx-max-width: 0px;
+    -fx-padding: 0;
+    -fx-opacity: 0;
+}
+
+.scroll-bar:vertical .track,
+.scroll-bar:vertical .track-background,
+.scroll-bar:vertical .thumb {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-height: 0px;
+    -fx-min-height: 0px;
+    -fx-max-height: 0px;
+    -fx-padding: 0;
+    -fx-opacity: 0;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-opacity: 0;
+}
+
+/* Inputs: TextField, PasswordField, TextArea, ComboBox, DatePicker */
+.text-field,
+.password-field,
+.text-area {
+    -fx-background-color: -simasec-surface;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+    -fx-text-fill: -simasec-text;
+    -fx-prompt-text-fill: #8E9098;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused {
+    -fx-border-color: -simasec-secondary;
+    -fx-border-width: 1.5px;
+}
+
+.text-area .content {
+    -fx-background-color: -simasec-surface;
+    -fx-background-radius: 8px;
+}
+
+.input-readonly,
+.text-field:disabled,
+.combo-box:disabled {
+    -fx-background-color: -simasec-surface-low;
+    -fx-text-fill: -simasec-text-muted;
+    -fx-opacity: 1.0;
+}
+
+.combo-box {
+    -fx-background-color: -simasec-surface;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 3px 6px;
+    -fx-font-size: 13px;
+}
+
+.combo-box:focused {
+    -fx-border-color: -simasec-secondary;
+    -fx-border-width: 1.5px;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -simasec-text;
+    -fx-padding: 4px 8px;
+}
+
+.combo-box > .text-input {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 4px 8px;
+    -fx-font-size: 13px;
+    -fx-text-fill: -simasec-text;
+}
+
+.combo-box > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -simasec-surface;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: -simasec-surface-low;
+    -fx-text-fill: -simasec-primary-container;
+}
+
+.date-picker {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.date-picker.picker-filled {
+    -fx-background-color: -simasec-surface;
+    -fx-border-color: #93C5FD;
+}
+
+.date-picker > .text-field {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-text-fill: #0F172A;
+    -fx-prompt-text-fill: #94A3B8;
+}
+
+.date-picker.picker-filled > .text-field {
+    -fx-font-weight: 600;
+    -fx-text-fill: #0F172A;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.date-picker:focused {
+    -fx-border-color: -simasec-secondary;
+    -fx-border-width: 1.5px;
+}
+
+.time-picker {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 12px;
+    -fx-min-height: 38px;
+    -fx-pref-height: 38px;
+}
+
+.time-picker.picker-filled {
+    -fx-background-color: -simasec-surface;
+    -fx-border-color: #93C5FD;
+}
+
+.time-picker:hover {
+    -fx-border-color: -simasec-secondary;
+}
+
+.time-picker-text {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #0F172A;
+}
+
+.time-picker-placeholder {
+    -fx-font-weight: normal;
+    -fx-font-style: italic;
+    -fx-text-fill: #94A3B8;
+}
+
+.time-picker-popup {
+    -fx-background-color: -simasec-surface;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.14), 18, 0.15, 0, 6);
+}
+
+.time-picker-popup-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -simasec-primary;
+}
+
+.time-picker-col-header {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -simasec-text-muted;
+}
+
+.time-picker-list {
+    -fx-background-color: -simasec-surface-low;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.time-picker-list .list-cell {
+    -fx-font-size: 13px;
+    -fx-padding: 4px 6px;
+    -fx-background-color: transparent;
+    -fx-text-fill: -simasec-text;
+    -fx-cursor: hand;
+}
+
+.time-picker-list .list-cell:hover {
+    -fx-background-color: #E2E8F0;
+}
+
+.time-picker-list .list-cell:selected {
+    -fx-background-color: -simasec-primary;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.time-picker-btn {
+    -fx-padding: 5px 10px;
+    -fx-font-size: 11.5px;
+    -fx-min-height: 28px;
+}
+
+.check-box,
+.radio-button {
+    -fx-font-size: 13px;
+    -fx-text-fill: -simasec-text;
+}
+
+.tooltip {
+    -fx-background-color: -simasec-primary;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 10px;
+}

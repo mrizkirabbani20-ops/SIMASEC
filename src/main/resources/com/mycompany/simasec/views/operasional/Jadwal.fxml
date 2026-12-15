@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.simasec.Operasional.JadwalController">
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="16.0">
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label styleClass="page-title" text="Jadwal" />
+            <Label styleClass="page-subtitle" text="Kelola jadwal kerja mingguan dan rotasi shift personel security di seluruh lokasi klien." />
+        </VBox>
+        <Button fx:id="btnTambah" onAction="#handleTambah" styleClass="btn-primary" text="Tambah Jadwal" />
+    </HBox>
+
+    <GridPane hgap="16.0" vgap="16.0">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="33.33" />
+            <ColumnConstraints percentWidth="33.33" />
+            <ColumnConstraints percentWidth="33.34" />
+        </columnConstraints>
+        <VBox spacing="12.0" styleClass="card" GridPane.columnIndex="0">
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="kpi-label" text="Total Security" />
+                <Region HBox.hgrow="ALWAYS" />
+                <StackPane fx:id="icoKpiPersonel" styleClass="kpi-icon-box, kpi-icon-success" />
+            </HBox>
+            <HBox alignment="BASELINE_LEFT">
+                <Label fx:id="lblTotalSecurity" styleClass="kpi-value" text="0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="kpi-sub" text="Personel terjadwal" />
+            </HBox>
+        </VBox>
+        <VBox spacing="12.0" styleClass="card" GridPane.columnIndex="1">
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="kpi-label" text="Total Client" />
+                <Region HBox.hgrow="ALWAYS" />
+                <StackPane fx:id="icoKpiClient" styleClass="kpi-icon-box, kpi-icon-info" />
+            </HBox>
+            <HBox alignment="BASELINE_LEFT">
+                <Label fx:id="lblTotalClient" styleClass="kpi-value" text="0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="kpi-sub" text="Client aktif" />
+            </HBox>
+        </VBox>
+        <VBox spacing="12.0" styleClass="card" GridPane.columnIndex="2">
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="kpi-label" text="Total Lokasi" />
+                <Region HBox.hgrow="ALWAYS" />
+                <StackPane fx:id="icoKpiLokasi" styleClass="kpi-icon-box, kpi-icon-warning" />
+            </HBox>
+            <HBox alignment="BASELINE_LEFT">
+                <Label fx:id="lblTotalLokasi" styleClass="kpi-value" text="0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="kpi-sub" text="Site terjadwal" />
+            </HBox>
+        </VBox>
+    </GridPane>
+
+    <VBox styleClass="table-card" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="unified-toolbar">
+            <TextField fx:id="txtSearch" promptText="Cari nama security..." HBox.hgrow="ALWAYS" />
+            <ComboBox fx:id="cbLokasi" prefWidth="185.0" />
+            <ComboBox fx:id="cbShift" prefWidth="150.0" />
+            <Button onAction="#handleReset" styleClass="btn-secondary" text="Reset" />
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card-header-bar" style="-fx-background-color: #F8FAFC;">
+            <Button onAction="#handlePrevWeek" styleClass="btn-icon" text="&lt;" />
+            <Label fx:id="lblMonthYear" styleClass="section-title" text="-" />
+            <Button onAction="#handleNextWeek" styleClass="btn-icon" text="&gt;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <ComboBox fx:id="cbWeekRange" prefWidth="230.0" />
+        </HBox>
+
+        <TableView fx:id="tableView" styleClass="simasec-table" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colPersonel" prefWidth="180.0" text="SECURITY" />
+                <TableColumn fx:id="colMon" prefWidth="105.0" text="SEN" />
+                <TableColumn fx:id="colTue" prefWidth="105.0" text="SEL" />
+                <TableColumn fx:id="colWed" prefWidth="105.0" text="RAB" />
+                <TableColumn fx:id="colThu" prefWidth="105.0" text="KAM" />
+                <TableColumn fx:id="colFri" prefWidth="105.0" text="JUM" />
+                <TableColumn fx:id="colSat" prefWidth="105.0" text="SAB" />
+                <TableColumn fx:id="colSun" prefWidth="105.0" text="MIN" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+        <StackPane fx:id="paginationHost" />
+    </VBox>
+</VBox>

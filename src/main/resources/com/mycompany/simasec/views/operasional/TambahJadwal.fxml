@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.simasec.Operasional.TambahJadwalController">
+    <VBox spacing="20.0">
+        <padding>
+            <Insets bottom="28.0" left="24.0" right="24.0" top="24.0" />
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                <Label fx:id="lblTitle" styleClass="page-title" text="Atur Jadwal Kerja Personel Security" />
+                <Label styleClass="page-subtitle" text="Tetapkan jadwal shift, lokasi tugas, dan jam kerja personel security." />
+            </VBox>
+            <Button fx:id="btnKembali" onAction="#handleBatal" styleClass="btn-secondary" text="Kembali" />
+        </HBox>
+
+        <VBox spacing="18.0" styleClass="card">
+            <Label styleClass="form-section-title" text="Informasi Jadwal" />
+            <GridPane hgap="16.0" vgap="14.0">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50.0" />
+                    <ColumnConstraints percentWidth="50.0" />
+                </columnConstraints>
+
+                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label styleClass="field-label" text="Security" />
+                    <ComboBox fx:id="cbSecurity" maxWidth="Infinity" />
+                </VBox>
+                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label styleClass="field-label" text="Lokasi" />
+                    <ComboBox fx:id="cbLokasi" maxWidth="Infinity" />
+                </VBox>
+
+                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label styleClass="field-label" text="Tanggal" />
+                    <DatePicker fx:id="dpTanggal" maxWidth="Infinity" />
+                </VBox>
+                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label styleClass="field-label" text="Shift" />
+                    <ComboBox fx:id="cbShift" maxWidth="Infinity" />
+                </VBox>
+
+                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                    <Label styleClass="field-label" text="Jam Kerja" />
+                    <TextField fx:id="txtJamKerja" editable="false" styleClass="input-readonly, mono-text" />
+                </VBox>
+                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <Label styleClass="field-label" text="Status" />
+                    <ComboBox fx:id="cbStatus" maxWidth="Infinity" />
+                </VBox>
+
+                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3">
+                    <Label styleClass="field-label" text="Catatan" />
+                    <TextArea fx:id="txtCatatan" prefRowCount="3" promptText="Tambahkan instruksi serah terima pos atau catatan khusus jadwal" />
+                </VBox>
+            </GridPane>
+
+            <HBox alignment="CENTER_RIGHT" spacing="12.0" styleClass="card-footer-divider">
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleBatal" styleClass="btn-secondary" text="Batal" />
+                <Button fx:id="btnSimpan" onAction="#handleSimpan" styleClass="btn-primary" text="Simpan Jadwal" />
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

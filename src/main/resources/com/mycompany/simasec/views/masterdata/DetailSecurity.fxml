@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.simasec.MasterData.DetailSecurityController">
+    <VBox spacing="20.0">
+        <padding>
+            <Insets bottom="28.0" left="24.0" right="24.0" top="24.0" />
+        </padding>
+
+        <!-- Top Navigation & Action Buttons -->
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <Button fx:id="btnKembali" onAction="#handleKembali" styleClass="btn-link" text="Kembali ke Data Security" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnKompetensi" onAction="#handleKompetensi" styleClass="btn-secondary" text="Penilaian Kompetensi" />
+            <Button fx:id="btnHapus" onAction="#handleHapus" styleClass="btn-danger" text="Hapus" />
+            <Button fx:id="btnEdit" onAction="#handleEdit" styleClass="btn-primary" text="Edit Profil" />
+        </HBox>
+
+        <!-- Identity Header Card -->
+        <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="card">
+            <StackPane maxHeight="72.0" maxWidth="72.0" minHeight="72.0" minWidth="72.0" prefHeight="72.0" prefWidth="72.0" style="-fx-background-color: #0F2747; -fx-background-radius: 9999px;">
+                <ImageView fx:id="imgFoto" fitHeight="72.0" fitWidth="72.0" />
+                <Label fx:id="lblInisial" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;" text="SC" />
+            </StackPane>
+
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label fx:id="lblNama" styleClass="page-title" text="-" />
+                    <StackPane fx:id="badgeHost" />
+                </HBox>
+                <Label fx:id="lblMeta" styleClass="page-subtitle" text="-" />
+            </VBox>
+
+            <VBox alignment="CENTER_RIGHT" spacing="4.0">
+                <Label styleClass="section-subtitle" text="Lokasi Penempatan Saat Ini" />
+                <Label fx:id="lblLokasiHeader" styleClass="section-title" text="Belum Ditempatkan" />
+            </VBox>
+        </HBox>
+
+        <!-- 2-Column Content Grid: Data Personal (58%) + Kualifikasi & Sertifikasi (42%) -->
+        <GridPane hgap="20.0" vgap="20.0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="58.0" />
+                <ColumnConstraints percentWidth="42.0" />
+            </columnConstraints>
+
+            <!-- Left Card: Data Personal -->
+            <VBox spacing="18.0" styleClass="card" GridPane.columnIndex="0">
+                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="form-section-title">
+                    <StackPane fx:id="icoPersonal" />
+                    <Label styleClass="section-title" text="Data Personal" />
+                </HBox>
+
+                <GridPane hgap="20.0" vgap="16.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
+
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label styleClass="dl-label" text="NIK / ID Personel" />
+                        <Label fx:id="lblNik" styleClass="dl-value, mono-text" text="-" />
+                    </VBox>
+                    <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label styleClass="dl-label" text="Jenis Kelamin" />
+                        <Label fx:id="lblGender" styleClass="dl-value" text="-" />
+                    </VBox>
+
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label styleClass="dl-label" text="Tempat, Tanggal Lahir" />
+                        <Label fx:id="lblTtl" styleClass="dl-value" text="-" />
+                    </VBox>
+                    <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label styleClass="dl-label" text="No. Telepon / WhatsApp" />
+                        <Label fx:id="lblTelepon" styleClass="dl-value, mono-text" text="-" />
+                    </VBox>
+
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                        <Label styleClass="dl-label" text="Alamat Domisili" />
+                        <Label fx:id="lblAlamat" styleClass="dl-value" text="-" wrapText="true" />
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <!-- Right Card: Kualifikasi & Sertifikasi -->
+            <VBox spacing="16.0" styleClass="card" GridPane.columnIndex="1">
+                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="form-section-title">
+                    <StackPane fx:id="icoKualifikasi" />
+                    <Label styleClass="section-title" text="Kualifikasi &amp; Sertifikasi" />
+                </HBox>
+
+                <VBox spacing="12.0">
+                    <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="panel-low">
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                            <Label fx:id="lblSertJudul" styleClass="field-label" text="Sertifikasi Terakhir" />
+                            <Label fx:id="lblSertSub" styleClass="section-subtitle" text="Belum ada data sertifikasi" />
+                        </VBox>
+                        <StackPane fx:id="sertBadgeHost" />
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="panel-low">
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                            <Label styleClass="field-label" text="Skor Kompetensi SPK" />
+                            <Label fx:id="lblSpkSub" styleClass="section-subtitle" text="Metode SAW" />
+                        </VBox>
+                        <Label fx:id="lblSpkSkor" styleClass="section-title, mono-text" text="-" />
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="panel-low">
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                            <Label styleClass="field-label" text="Kehadiran Bulan Ini" />
+                            <Label fx:id="lblAbsSub" styleClass="section-subtitle" text="Rekap absensi bulan berjalan" />
+                        </VBox>
+                        <Label fx:id="lblAbsPct" styleClass="kpi-trend-success" text="0%" />
+                    </HBox>
+                </VBox>
+            </VBox>
+        </GridPane>
+    </VBox>
+</ScrollPane>

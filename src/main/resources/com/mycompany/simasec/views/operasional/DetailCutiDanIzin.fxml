@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.simasec.Operasional.DetailCutiDanIzinController">
+    <VBox spacing="20.0">
+        <padding>
+            <Insets bottom="28.0" left="24.0" right="24.0" top="24.0" />
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <Button fx:id="btnKembali" onAction="#handleKembali" styleClass="btn-link" text="Kembali ke Pengajuan Izin" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnEdit" onAction="#handleEdit" styleClass="btn-secondary" text="Edit" />
+            <Button fx:id="btnTolak" onAction="#handleTolak" styleClass="btn-danger-outline" text="Tolak" />
+            <Button fx:id="btnSetujui" onAction="#handleSetujui" styleClass="btn-primary" text="Setujui Pengajuan" />
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="card">
+            <StackPane fx:id="icoHeader" style="-fx-background-color: #0F2747; -fx-background-radius: 8px; -fx-min-width: 64px; -fx-min-height: 64px; -fx-max-width: 64px; -fx-max-height: 64px;" />
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #111C2D;" text="Pengajuan Izin" />
+                    <StackPane fx:id="badgeHost" />
+                </HBox>
+                <Label fx:id="lblNomor" styleClass="mono-text" style="-fx-text-fill: #64748B;" text="-" />
+            </VBox>
+            <VBox alignment="CENTER_RIGHT" spacing="2.0">
+                <Label styleClass="dl-label" text="Lama Izin" />
+                <Label fx:id="lblLamaHeader" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #111C2D;" text="0 Hari" />
+            </VBox>
+        </HBox>
+
+        <GridPane hgap="16.0" vgap="16.0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50.0" />
+                <ColumnConstraints percentWidth="50.0" />
+            </columnConstraints>
+
+            <VBox spacing="14.0" styleClass="card" GridPane.columnIndex="0">
+                <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="section-header-divider">
+                    <StackPane fx:id="icoPersonel" />
+                    <Label styleClass="section-title" text="Informasi Personel" />
+                </HBox>
+                <GridPane hgap="16.0" vgap="14.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label styleClass="dl-label" text="Nama Security" />
+                        <Label fx:id="lblSecurity" style="-fx-font-weight: bold; -fx-text-fill: #111C2D;" text="-" wrapText="true" />
+                    </VBox>
+                    <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label styleClass="dl-label" text="ID Security" />
+                        <Label fx:id="lblNik" styleClass="dl-value, mono-text" text="-" />
+                    </VBox>
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label styleClass="dl-label" text="Jabatan" />
+                        <Label fx:id="lblJabatan" styleClass="dl-value" text="-" />
+                    </VBox>
+                    <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label styleClass="dl-label" text="Lokasi Tugas" />
+                        <Label fx:id="lblLokasi" styleClass="dl-value" text="-" wrapText="true" />
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <VBox spacing="14.0" styleClass="card" GridPane.columnIndex="1">
+                <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="section-header-divider">
+                    <StackPane fx:id="icoPeriode" />
+                    <Label styleClass="section-title" text="Periode Izin" />
+                </HBox>
+                <GridPane hgap="16.0" vgap="14.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label styleClass="dl-label" text="Tanggal Mulai" />
+                        <Label fx:id="lblMulai" style="-fx-font-weight: bold; -fx-text-fill: #111C2D;" text="-" />
+                    </VBox>
+                    <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label styleClass="dl-label" text="Tanggal Selesai" />
+                        <Label fx:id="lblSelesai" style="-fx-font-weight: bold; -fx-text-fill: #111C2D;" text="-" />
+                    </VBox>
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label styleClass="dl-label" text="Jenis Pengajuan" />
+                        <Label fx:id="lblJenis" styleClass="dl-value" text="-" />
+                    </VBox>
+                    <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label styleClass="dl-label" text="Durasi" />
+                        <Label fx:id="lblLama" styleClass="dl-value" text="-" />
+                    </VBox>
+                </GridPane>
+            </VBox>
+        </GridPane>
+
+        <VBox spacing="16.0" styleClass="card">
+            <VBox spacing="6.0">
+                <Label styleClass="section-title" text="Alasan Pengajuan" />
+                <Label fx:id="lblAlasan" styleClass="page-subtitle" text="-" wrapText="true" />
+            </VBox>
+
+            <VBox spacing="10.0" styleClass="card-footer-divider">
+                <Label styleClass="section-title" text="Lampiran Dokumen" />
+                <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-padding: 12px 16px;">
+                    <StackPane fx:id="icoLampiran" />
+                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblFile" styleClass="dl-value, mono-text" text="-" />
+                        <Label fx:id="lblFileMeta" styleClass="section-subtitle" text="Tidak ada dokumen terlampir" />
+                    </VBox>
+                    <Button fx:id="btnBukaFile" onAction="#handleBukaFile" styleClass="btn-secondary" text="Lihat File" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

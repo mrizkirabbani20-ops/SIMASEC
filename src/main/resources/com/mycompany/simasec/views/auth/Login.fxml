@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="900.0" prefWidth="1440.0" styleClass="login-shell-bg" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.simasec.Core.LoginController">
+    <padding>
+        <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
+    </padding>
+
+    <GridPane maxHeight="560.0" maxWidth="920.0" prefWidth="920.0" styleClass="login-modal-card">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="42.0" />
+            <ColumnConstraints percentWidth="58.0" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints vgrow="ALWAYS" />
+        </rowConstraints>
+
+        <!-- Left Brand Panel -->
+        <VBox spacing="18.0" styleClass="login-brand-panel" GridPane.columnIndex="0">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <StackPane fx:id="brandLogoBox" styleClass="login-brand-badge" />
+                <VBox spacing="2.0">
+                    <Label styleClass="login-brand-title" text="SIMASEC" />
+                    <Label styleClass="login-brand-sub" text="Sistem Informasi Manajemen Security" />
+                </VBox>
+            </HBox>
+
+            <VBox spacing="10.0">
+                <padding>
+                    <Insets top="4.0" />
+                </padding>
+                <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;" text="Kendali Operasional Security Terpadu" wrapText="true" />
+                <Label style="-fx-font-size: 13px; -fx-text-fill: #D5E3FF;" text="Kelola data personel, penempatan berbasis SPK SAW, jadwal shift, absensi harian, perizinan, dokumen kontrak, hingga laporan eksekutif dalam satu platform desktop." wrapText="true" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <VBox spacing="12.0" styleClass="login-feature-divider">
+                <HBox alignment="TOP_LEFT" spacing="10.0">
+                    <StackPane fx:id="icoFeature1" style="-fx-padding: 2px 0 0 0;" />
+                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #FFFFFF; -fx-font-size: 12.5px;" text="SPK Penempatan Metode SAW" wrapText="true" />
+                        <Label style="-fx-text-fill: #D5E3FF; -fx-font-size: 11.5px;" text="Rekomendasi penempatan personel otomatis berdasarkan 10 kriteria kompetensi &amp; profil area." wrapText="true" />
+                    </VBox>
+                </HBox>
+                <HBox alignment="TOP_LEFT" spacing="10.0">
+                    <StackPane fx:id="icoFeature2" style="-fx-padding: 2px 0 0 0;" />
+                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #FFFFFF; -fx-font-size: 12.5px;" text="Monitoring Dokumen &amp; Kehadiran Real-Time" wrapText="true" />
+                        <Label style="-fx-text-fill: #D5E3FF; -fx-font-size: 11.5px;" text="Pantau masa berlaku kontrak, sertifikasi Gada, absensi shift, dan pengajuan izin." wrapText="true" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <!-- Right Authentication Form Panel -->
+        <VBox spacing="18.0" styleClass="login-form-panel" GridPane.columnIndex="1">
+            <VBox spacing="4.0">
+                <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #111C2D;" text="Masuk ke SIMASEC" />
+                <Label styleClass="page-subtitle" text="Masukkan kredensial akun korporat Anda untuk mengakses dasbor operasional." wrapText="true" />
+            </VBox>
+
+            <Label fx:id="lblError" managed="false" styleClass="login-error-banner" text="" visible="false" wrapText="true" />
+
+            <VBox spacing="6.0">
+                <Label styleClass="field-label" text="Username atau Email Korporat" />
+                <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="login-input-wrap">
+                    <StackPane fx:id="icoUser" />
+                    <TextField fx:id="txtUsername" promptText="admin@simasec.co.id" styleClass="login-input-inner" HBox.hgrow="ALWAYS" />
+                </HBox>
+            </VBox>
+
+            <VBox spacing="6.0">
+                <HBox alignment="CENTER_LEFT">
+                    <Label styleClass="field-label" text="Kata Sandi" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button onAction="#handleLupaSandi" style="-fx-padding: 0;" styleClass="btn-link" text="Lupa kata sandi?" />
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="login-input-wrap">
+                    <StackPane fx:id="icoLock" />
+                    <StackPane HBox.hgrow="ALWAYS">
+                        <PasswordField fx:id="txtPassword" promptText="Masukkan kata sandi" styleClass="login-input-inner" />
+                        <TextField fx:id="txtPasswordVisible" managed="false" promptText="Masukkan kata sandi" styleClass="login-input-inner" visible="false" />
+                    </StackPane>
+                    <Button fx:id="btnTogglePassword" onAction="#onTogglePassword" style="-fx-border-width: 0; -fx-background-color: transparent; -fx-padding: 4px;" styleClass="btn-icon" />
+                </HBox>
+            </VBox>
+
+            <CheckBox fx:id="chkRemember" text="Ingat perangkat ini selama 8 jam" />
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Button fx:id="btnLogin" defaultButton="true" maxWidth="Infinity" onAction="#handleLogin" styleClass="btn-primary" text="Masuk ke Sistem" HBox.hgrow="ALWAYS" />
+                <ProgressIndicator fx:id="loadingIndicator" managed="false" prefHeight="24.0" prefWidth="24.0" visible="false" />
+                <Button fx:id="btnKeluar" onAction="#handleKeluar" styleClass="btn-secondary" text="Keluar" />
+            </HBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <HBox alignment="CENTER_LEFT" styleClass="card-footer-divider">
+                <Label styleClass="field-hint" text="SIMASEC Enterprise v2.4" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="field-hint" text="Butuh akses? Hubungi Admin IT Operasional" />
+            </HBox>
+        </VBox>
+    </GridPane>
+</StackPane>

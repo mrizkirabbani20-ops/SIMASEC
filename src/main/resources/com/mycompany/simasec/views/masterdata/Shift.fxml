@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.simasec.MasterData.ShiftController">
+        <padding>
+            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="16.0">
+            <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                <Label styleClass="page-title" text="Master Shift" />
+                <Label styleClass="page-subtitle" text="Pengaturan jam kerja shift Pagi, Siang, Malam, dan status lintas hari" />
+            </VBox>
+            <Button fx:id="btnTambah" onAction="#handleTambah" styleClass="btn-primary" text="Tambah Shift" />
+        </HBox>
+
+        <GridPane hgap="16.0" vgap="16.0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.3" />
+                <ColumnConstraints percentWidth="33.3" />
+                <ColumnConstraints percentWidth="33.3" />
+            </columnConstraints>
+            <VBox spacing="12.0" styleClass="card" GridPane.columnIndex="0">
+                <HBox alignment="CENTER_LEFT">
+                    <Label styleClass="kpi-label" text="Total Shift" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <StackPane fx:id="icoKpiTotal" styleClass="kpi-icon-box, kpi-icon-info" />
+                </HBox>
+                <HBox alignment="BASELINE_LEFT">
+                    <Label fx:id="lblTotal" styleClass="kpi-value" text="0" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label styleClass="kpi-sub" text="Terdaftar" />
+                </HBox>
+            </VBox>
+            <VBox spacing="12.0" styleClass="card" GridPane.columnIndex="1">
+                <HBox alignment="CENTER_LEFT">
+                    <Label styleClass="kpi-label" text="Shift Aktif" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <StackPane fx:id="icoKpiAktif" styleClass="kpi-icon-box, kpi-icon-success" />
+                </HBox>
+                <HBox alignment="BASELINE_LEFT">
+                    <Label fx:id="lblAktif" styleClass="kpi-value" text="0" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label styleClass="kpi-trend-success" text="Beroperasi" />
+                </HBox>
+            </VBox>
+            <VBox spacing="12.0" styleClass="card" GridPane.columnIndex="2">
+                <HBox alignment="CENTER_LEFT">
+                    <Label styleClass="kpi-label" text="Lintas Hari" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <StackPane fx:id="icoKpiLintas" styleClass="kpi-icon-box, kpi-icon-warning" />
+                </HBox>
+                <HBox alignment="BASELINE_LEFT">
+                    <Label fx:id="lblLintas" styleClass="kpi-value" text="0" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label styleClass="kpi-trend-warning" text="Shift malam" />
+                </HBox>
+            </VBox>
+        </GridPane>
+
+        <VBox styleClass="table-card" VBox.vgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="unified-toolbar">
+                <TextField fx:id="txtSearch" promptText="Cari kode atau nama shift..." HBox.hgrow="ALWAYS" />
+                <ComboBox fx:id="cbStatus" prefWidth="170.0" />
+                <Button onAction="#handleReset" styleClass="btn-secondary" text="Reset" />
+            </HBox>
+
+            <TableView fx:id="tableView" styleClass="simasec-table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colNo" maxWidth="68.0" minWidth="56.0" prefWidth="60.0" text="NO" />
+                    <TableColumn fx:id="colKode" maxWidth="100.0" minWidth="80.0" prefWidth="90.0" text="KODE" />
+                    <TableColumn fx:id="colNama" prefWidth="260.0" text="NAMA SHIFT" />
+                    <TableColumn fx:id="colJam" prefWidth="250.0" text="JAM KERJA" />
+                    <TableColumn fx:id="colLintas" maxWidth="120.0" minWidth="95.0" prefWidth="110.0" text="LINTAS HARI" />
+                    <TableColumn fx:id="colStatus" maxWidth="120.0" minWidth="105.0" prefWidth="110.0" text="STATUS" />
+                    <TableColumn fx:id="colAksi" maxWidth="145.0" minWidth="130.0" prefWidth="135.0" text="AKSI" />
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+            </TableView>
+            <StackPane fx:id="paginationHost" />
+        </VBox>
+    </VBox>

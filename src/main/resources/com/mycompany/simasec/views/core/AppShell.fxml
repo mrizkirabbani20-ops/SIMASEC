@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" prefHeight="900.0" prefWidth="1440.0" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.simasec.Core.AppShellController">
+    <left>
+        <VBox fx:id="sidebarPane" styleClass="sidebar">
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="sidebar-brand">
+                <StackPane fx:id="brandLogoBox" styleClass="sidebar-logo-box" />
+                <VBox fx:id="brandTextBox" spacing="2.0">
+                    <Label styleClass="sidebar-brand-title" text="SIMASEC" />
+                    <Label styleClass="sidebar-brand-sub" text="Security Management" />
+                </VBox>
+            </HBox>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent; -fx-padding: 0;" VBox.vgrow="ALWAYS">
+                <VBox spacing="4.0" style="-fx-background-color: transparent;">
+                    <padding>
+                        <Insets bottom="12.0" left="12.0" right="12.0" top="14.0" />
+                    </padding>
+
+                <!-- Dashboard -->
+                <Button fx:id="navDashboard" maxWidth="Infinity" onAction="#onNavDashboard" styleClass="nav-item" text="Dashboard" />
+
+                <!-- Dropdown: Master Data -->
+                <Button fx:id="grpMaster" maxWidth="Infinity" onAction="#onToggleMaster" styleClass="nav-group-btn" text="Master Data" />
+                <VBox fx:id="subMaster" managed="false" spacing="2.0" styleClass="nav-submenu-box" visible="false">
+                    <Button fx:id="navSecurity" maxWidth="Infinity" onAction="#onNavSecurity" styleClass="nav-sub-item" text="Data Security" />
+                    <Button fx:id="grpClient" maxWidth="Infinity" onAction="#onToggleClient" styleClass="nav-sub-item" text="Data Client" />
+                    <VBox fx:id="subClient" managed="false" spacing="2.0" styleClass="nav-submenu-box" visible="false">
+                        <Button fx:id="navClient" maxWidth="Infinity" onAction="#onNavClient" styleClass="nav-sub-item" text="Daftar Client" />
+                        <Button fx:id="navLokasi" maxWidth="Infinity" onAction="#onNavLokasi" styleClass="nav-sub-item" text="Data Lokasi" />
+                    </VBox>
+                    <Button fx:id="navJabatan" maxWidth="Infinity" onAction="#onNavJabatan" styleClass="nav-sub-item" text="Jabatan" />
+                    <Button fx:id="navShift" maxWidth="Infinity" onAction="#onNavShift" styleClass="nav-sub-item" text="Shift" />
+                    <Button fx:id="navKriteria" maxWidth="Infinity" onAction="#onNavKriteria" styleClass="nav-sub-item" text="Kriteria SPK" />
+                </VBox>
+
+                <!-- Dropdown: Operasional -->
+                <Button fx:id="grpOperasional" maxWidth="Infinity" onAction="#onToggleOperasional" styleClass="nav-group-btn" text="Operasional" />
+                <VBox fx:id="subOperasional" managed="false" spacing="2.0" styleClass="nav-submenu-box" visible="false">
+                    <Button fx:id="navPenempatan" maxWidth="Infinity" onAction="#onNavPenempatan" styleClass="nav-sub-item" text="Penempatan" />
+                    <Button fx:id="navJadwal" maxWidth="Infinity" onAction="#onNavJadwal" styleClass="nav-sub-item" text="Jadwal" />
+                    <Button fx:id="navAbsensi" maxWidth="Infinity" onAction="#onNavAbsensi" styleClass="nav-sub-item" text="Absensi" />
+                    <Button fx:id="navCuti" maxWidth="Infinity" onAction="#onNavCuti" styleClass="nav-sub-item" text="Pengajuan Izin" />
+                </VBox>
+
+                <!-- Dropdown: Dokumen -->
+                <Button fx:id="grpDokumen" maxWidth="Infinity" onAction="#onToggleDokumen" styleClass="nav-group-btn" text="Dokumen" />
+                <VBox fx:id="subDokumen" managed="false" spacing="2.0" styleClass="nav-submenu-box" visible="false">
+                    <Button fx:id="navSertifikasi" maxWidth="Infinity" onAction="#onNavSertifikasi" styleClass="nav-sub-item" text="Sertifikasi" />
+                    <Button fx:id="navKontrak" maxWidth="Infinity" onAction="#onNavKontrak" styleClass="nav-sub-item" text="Kontrak" />
+                </VBox>
+
+                <!-- Laporan -->
+                <Button fx:id="navLaporan" maxWidth="Infinity" onAction="#onNavLaporan" styleClass="nav-item" text="Laporan" />
+
+                    <!-- Pengaturan Sistem (Khusus SUPERADMIN) -->
+                    <Button fx:id="navPengaturan" maxWidth="Infinity" onAction="#onNavPengaturan" styleClass="nav-item" text="Pengaturan Sistem" />
+                </VBox>
+            </ScrollPane>
+
+            <VBox styleClass="sidebar-footer">
+                <Button fx:id="btnLogout" maxWidth="Infinity" onAction="#onLogout" styleClass="sidebar-logout" text="Logout" />
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="topbar">
+                <Button fx:id="btnToggleSidebar" onAction="#onToggleSidebar" styleClass="topbar-menu-btn" />
+                <HBox alignment="CENTER_LEFT" spacing="6.0">
+                    <Label fx:id="lblBreadcrumbGroup" styleClass="breadcrumb-parent" text="Dashboard" />
+                    <Label fx:id="lblSep1" styleClass="breadcrumb-sep" text="&gt;" />
+                    <Label fx:id="lblBreadcrumbModule" styleClass="breadcrumb-parent" text="" />
+                    <Label fx:id="lblSep2" styleClass="breadcrumb-sep" text="&gt;" />
+                    <Label fx:id="lblBreadcrumbPage" styleClass="breadcrumb-current" text="Ringkasan Operasional" />
+                </HBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <HBox fx:id="periodPillBox" alignment="CENTER" spacing="6.0" styleClass="period-pill">
+                    <Label fx:id="lblPeriode" text="Periode" />
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <StackPane styleClass="user-avatar">
+                        <Label fx:id="lblUserInitials" styleClass="user-avatar-text" text="AO" />
+                    </StackPane>
+                    <VBox spacing="1.0">
+                        <Label fx:id="lblUserName" styleClass="user-name" text="Admin Operasional" />
+                        <Label fx:id="lblUserRole" styleClass="user-role" text="Pusat Kendali" />
+                    </VBox>
+                </HBox>
+            </HBox>
+
+            <StackPane fx:id="contentHost" VBox.vgrow="ALWAYS" />
+        </VBox>
+    </center>
+</BorderPane>

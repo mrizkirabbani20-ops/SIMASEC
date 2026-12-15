@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.simasec.MasterData.TambahKriteriaSpkController">
+    <VBox spacing="20.0">
+        <padding>
+            <Insets bottom="28.0" left="24.0" right="24.0" top="24.0" />
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                <Label fx:id="lblTitle" styleClass="page-title" text="Tambah Kriteria SPK" />
+                <Label styleClass="page-subtitle" text="Tambahkan parameter penilaian baru beserta bobot dan skala skor untuk perhitungan rekomendasi SAW." />
+            </VBox>
+            <Button fx:id="btnKembali" onAction="#handleBatal" styleClass="btn-secondary" text="Kembali" />
+        </HBox>
+
+        <VBox spacing="22.0" styleClass="card">
+            <VBox spacing="14.0">
+                <Label styleClass="form-section-title" text="Informasi Kriteria SPK" />
+                <GridPane hgap="16.0" vgap="14.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
+
+                    <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label styleClass="field-label" text="Kode Kriteria" />
+                        <TextField fx:id="txtKode" promptText="C11" styleClass="mono-text" />
+                    </VBox>
+                    <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label styleClass="field-label" text="Nama Kriteria" />
+                        <TextField fx:id="txtNama" promptText="Contoh: Kemampuan Bahasa Asing" />
+                    </VBox>
+
+                    <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label styleClass="field-label" text="Jenis Kriteria" />
+                        <ComboBox fx:id="cbJenis" maxWidth="Infinity" />
+                    </VBox>
+                    <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label styleClass="field-label" text="Bobot (%)" />
+                        <TextField fx:id="txtBobot" promptText="Contoh: 10" styleClass="mono-text" />
+                    </VBox>
+
+                    <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                        <Label styleClass="field-label" text="Keterangan / Deskripsi" />
+                        <TextArea fx:id="txtKeterangan" prefRowCount="3" promptText="Uraikan definisi kriteria dan cara penilaiannya terhadap kandidat security" />
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <VBox spacing="12.0">
+                <VBox spacing="3.0">
+                    <Label styleClass="form-section-title" text="Konfigurasi Skala Penilaian (1–5)" />
+                    <Label styleClass="field-hint" text="Pilih level skor untuk mengatur deskripsi persyaratan masing-masing tingkatan nilai." />
+                </VBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <ToggleButton fx:id="tbSkor1" styleClass="btn-skor" text="Skor 1" />
+                    <ToggleButton fx:id="tbSkor2" styleClass="btn-skor" text="Skor 2" />
+                    <ToggleButton fx:id="tbSkor3" styleClass="btn-skor" text="Skor 3" />
+                    <ToggleButton fx:id="tbSkor4" styleClass="btn-skor" text="Skor 4" />
+                    <ToggleButton fx:id="tbSkor5" styleClass="btn-skor" text="Skor 5" />
+                </HBox>
+
+                <VBox spacing="6.0">
+                    <Label fx:id="lblSkorDesc" styleClass="field-label" text="Deskripsi Persyaratan Skor 1" />
+                    <TextField fx:id="txtSkorDesc" promptText="Contoh: Kurang dari 1 tahun pengalaman / Pemula" />
+                </VBox>
+            </VBox>
+
+            <VBox spacing="12.0" styleClass="section-top-divider">
+                <VBox spacing="3.0">
+                    <Label styleClass="form-section-title" text="Target Standar per Tipe Area (1–5)" />
+                    <Label styleClass="field-hint" text="Tentukan skor minimum ideal untuk setiap tipe area penempatan pada perhitungan SPK SAW (default: 4)." />
+                </VBox>
+
+                <GridPane hgap="16.0" vgap="12.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
+
+                    <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label styleClass="field-label" text="Perbankan" />
+                        <ComboBox fx:id="cbStandarPerbankan" maxWidth="Infinity" />
+                    </VBox>
+                    <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label styleClass="field-label" text="Perkantoran / Mall" />
+                        <ComboBox fx:id="cbStandarPerkantoran" maxWidth="Infinity" />
+                    </VBox>
+
+                    <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label styleClass="field-label" text="Kawasan Industri" />
+                        <ComboBox fx:id="cbStandarIndustri" maxWidth="Infinity" />
+                    </VBox>
+                    <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label styleClass="field-label" text="Gudang" />
+                        <ComboBox fx:id="cbStandarGudang" maxWidth="Infinity" />
+                    </VBox>
+
+                    <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                        <Label styleClass="field-label" text="Perumahan" />
+                        <ComboBox fx:id="cbStandarPerumahan" maxWidth="Infinity" />
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <HBox alignment="CENTER_RIGHT" spacing="12.0" styleClass="card-footer-divider">
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleBatal" styleClass="btn-secondary" text="Batal" />
+                <Button fx:id="btnSimpan" onAction="#handleSimpan" styleClass="btn-primary" text="Simpan Kriteria SPK" />
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

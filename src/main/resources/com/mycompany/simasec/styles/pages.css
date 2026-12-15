@@ -1,0 +1,195 @@
+/* ==========================================================================
+   SIMASEC Design System — Page-Specific Styles
+   ========================================================================== */
+
+/* --- LOGIN --- */
+.login-shell-bg {
+    -fx-background-color: -simasec-bg;
+}
+
+.login-modal-card {
+    -fx-background-color: -simasec-surface;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 24, 0.1, 0, 8);
+}
+
+.login-brand-panel {
+    -fx-background-color: -simasec-primary-container;
+    -fx-background-radius: 11px 0 0 11px;
+    -fx-padding: 36px;
+}
+
+.login-brand-badge {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8px;
+    -fx-min-width: 44px;
+    -fx-min-height: 44px;
+    -fx-max-width: 44px;
+    -fx-max-height: 44px;
+    -fx-alignment: center;
+}
+
+.login-brand-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.login-brand-sub {
+    -fx-font-size: 12px;
+    -fx-text-fill: -simasec-on-primary-container;
+}
+
+.login-feature-divider {
+    -fx-padding: 16px 0 0 0;
+    -fx-border-color: rgba(50, 95, 158, 0.65) transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.login-form-panel {
+    -fx-background-color: -simasec-surface;
+    -fx-background-radius: 0 11px 11px 0;
+    -fx-padding: 38px 40px;
+}
+
+.login-input-wrap {
+    -fx-background-color: -simasec-surface;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 2px 10px;
+    -fx-min-height: 40px;
+}
+
+.login-input-wrap:focused-within {
+    -fx-border-color: -simasec-secondary;
+    -fx-border-width: 1.5px;
+}
+
+.login-input-inner {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 6px 4px;
+}
+
+.login-card {
+    -fx-background-color: -simasec-surface;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-width: 1px;
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+    -fx-padding: 36px;
+    -fx-max-width: 440px;
+}
+
+.login-error-banner {
+    -fx-background-color: -simasec-error-bg;
+    -fx-border-color: #F5B7B1;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 14px;
+    -fx-text-fill: -simasec-error-text;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* --- DASHBOARD --- */
+.progress-track {
+    -fx-background-color: -simasec-surface-low;
+    -fx-background-radius: 9999px;
+    -fx-min-height: 12px;
+    -fx-max-height: 12px;
+    -fx-pref-height: 12px;
+}
+
+.progress-fill-secondary {
+    -fx-background-color: -simasec-secondary;
+    -fx-background-radius: 9999px;
+}
+
+.progress-fill-warning {
+    -fx-background-color: -simasec-warning;
+    -fx-background-radius: 9999px;
+}
+
+.progress-fill-tertiary {
+    -fx-background-color: -simasec-tertiary;
+    -fx-background-radius: 9999px;
+}
+
+.progress-fill-neutral {
+    -fx-background-color: -simasec-outline;
+    -fx-background-radius: 9999px;
+}
+
+.progress-fill-error {
+    -fx-background-color: -simasec-error;
+    -fx-background-radius: 9999px;
+}
+
+.alert-row {
+    -fx-background-color: -simasec-surface-low;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 14px;
+}
+
+/* --- JADWAL SHIFT PILLS --- */
+.shift-pill {
+    -fx-padding: 4px 10px;
+    -fx-background-radius: 9999px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.shift-pill-pagi {
+    -fx-background-color: -simasec-secondary-container;
+    -fx-text-fill: -simasec-on-secondary-container;
+}
+
+.shift-pill-siang {
+    -fx-background-color: -simasec-warning-bg;
+    -fx-text-fill: -simasec-warning-text;
+}
+
+.shift-pill-malam {
+    -fx-background-color: -simasec-primary-container;
+    -fx-text-fill: #FFFFFF;
+}
+
+.shift-pill-libur {
+    -fx-background-color: -simasec-surface-high;
+    -fx-text-fill: -simasec-text-muted;
+}
+
+/* --- LAPORAN HUB --- */
+.report-hub-card {
+    -fx-background-color: -simasec-surface;
+    -fx-border-color: -simasec-outline-variant;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 20px;
+    -fx-cursor: hand;
+}
+
+.report-hub-card:hover {
+    -fx-border-color: -simasec-secondary;
+    -fx-background-color: #FAFCFF;
+}
+
+.report-featured-card {
+    -fx-background-color: -simasec-surface;
+    -fx-border-color: -simasec-secondary;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 22px;
+}

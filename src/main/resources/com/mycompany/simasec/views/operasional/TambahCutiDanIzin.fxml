@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.simasec.Operasional.TambahCutiDanIzinController">
+    <VBox spacing="20.0">
+        <padding>
+            <Insets bottom="28.0" left="24.0" right="24.0" top="24.0" />
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="16.0">
+            <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                <Label fx:id="lblTitle" styleClass="page-title" text="Ajukan Izin Personel" />
+                <Label styleClass="page-subtitle" text="Lengkapi formulir permohonan izin beserta dokumen pendukung." />
+            </VBox>
+            <Button fx:id="btnKembali" onAction="#handleBatal" styleClass="btn-secondary" text="Kembali" />
+        </HBox>
+
+        <VBox spacing="18.0" styleClass="card">
+            <Label styleClass="form-section-title" text="Data Pengajuan" />
+            <GridPane hgap="16.0" vgap="14.0">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50.0" />
+                    <ColumnConstraints percentWidth="50.0" />
+                </columnConstraints>
+
+                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label styleClass="field-label" text="Security" />
+                    <ComboBox fx:id="cbSecurity" maxWidth="Infinity" />
+                </VBox>
+                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label styleClass="field-label" text="Jenis Pengajuan" />
+                    <ComboBox fx:id="cbJenis" maxWidth="Infinity" />
+                </VBox>
+
+                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label styleClass="field-label" text="Tanggal Mulai" />
+                    <DatePicker fx:id="dpMulai" maxWidth="Infinity" />
+                </VBox>
+                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label styleClass="field-label" text="Tanggal Selesai" />
+                    <DatePicker fx:id="dpSelesai" maxWidth="Infinity" />
+                </VBox>
+
+                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                    <Label styleClass="field-label" text="Nomor Pengajuan" />
+                    <TextField fx:id="txtNomor" editable="false" styleClass="input-readonly, mono-text" />
+                </VBox>
+                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <Label styleClass="field-label" text="Lama Izin" />
+                    <TextField fx:id="txtLama" editable="false" styleClass="input-readonly, mono-text" text="1 Hari" />
+                </VBox>
+
+                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3">
+                    <Label styleClass="field-label" text="Alasan" />
+                    <TextArea fx:id="txtAlasan" prefRowCount="3" promptText="Uraikan alasan pengajuan izin secara jelas" />
+                </VBox>
+
+                <VBox spacing="8.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
+                    <Label styleClass="field-label" text="File Pengajuan" />
+                    <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="upload-dropzone">
+                        <StackPane fx:id="icoUpload" />
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                            <Label styleClass="dl-value" text="Upload Dokumen Pendukung" />
+                            <Label fx:id="lblFile" styleClass="section-subtitle" text="Format PDF, JPG, atau PNG (maks. 10 MB)" />
+                        </VBox>
+                        <Button onAction="#handlePilihFile" styleClass="btn-secondary" text="Pilih File" />
+                    </HBox>
+                </VBox>
+            </GridPane>
+
+            <HBox alignment="CENTER_RIGHT" spacing="12.0" styleClass="card-footer-divider">
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleBatal" styleClass="btn-secondary" text="Batal" />
+                <Button fx:id="btnSimpan" onAction="#handleSimpan" styleClass="btn-primary" text="Ajukan Permohonan" />
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

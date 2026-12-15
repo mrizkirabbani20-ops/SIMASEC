@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.simasec.Core.PengaturanSistemController">
+    <VBox spacing="20.0">
+        <padding>
+            <Insets bottom="28.0" left="24.0" right="24.0" top="24.0" />
+        </padding>
+
+        <!-- Page Header -->
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                <Label styleClass="page-title" text="Pengaturan Sistem" />
+                <Label styleClass="page-subtitle" text="Konfigurasi kop surat laporan iReport, pejabat penandatangan, dan parameter operasional SIMASEC." />
+            </VBox>
+            <Button fx:id="btnSimpan" onAction="#handleSimpan" styleClass="btn-primary" text="Simpan Pengaturan" />
+        </HBox>
+
+        <!-- Card 1: Identitas Perusahaan, Logo & Kop Surat -->
+        <VBox spacing="18.0" styleClass="card">
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <StackPane fx:id="icoKop" />
+                <VBox spacing="2.0">
+                    <Label styleClass="form-section-title" text="Identitas Perusahaan &amp; Kop Surat Laporan (iReport / PDF)" />
+                    <Label styleClass="field-hint" text="Logo, identitas instansi, dan penandatangan akan diterapkan otomatis pada seluruh laporan PDF &amp; cetak." />
+                </VBox>
+            </HBox>
+
+            <HBox alignment="TOP_LEFT" spacing="24.0">
+                <!-- Panel Logo -->
+                <VBox alignment="TOP_CENTER" minWidth="220.0" prefWidth="220.0" spacing="10.0" styleClass="photo-upload-box">
+                    <Label styleClass="field-label" text="Logo Perusahaan" />
+                    <StackPane maxHeight="132.0" maxWidth="132.0" minHeight="132.0" minWidth="132.0" prefHeight="132.0" prefWidth="132.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 10px; -fx-background-radius: 10px;">
+                        <ImageView fx:id="imgLogo" fitHeight="116.0" fitWidth="116.0" preserveRatio="true" />
+                        <Label fx:id="lblNoLogo" styleClass="field-hint" text="Belum ada logo" textAlignment="CENTER" wrapText="true" />
+                    </StackPane>
+                    <VBox alignment="CENTER" spacing="8.0" fillWidth="true">
+                        <Button fx:id="btnUploadLogo" maxWidth="Infinity" onAction="#handleUploadLogo" styleClass="btn-secondary" text="Unggah Logo" />
+                        <Button fx:id="btnHapusLogo" maxWidth="Infinity" onAction="#handleHapusLogo" styleClass="btn-danger-outline" text="Hapus Logo" />
+                    </VBox>
+                    <Label styleClass="field-hint" text="Format PNG/JPG, maks. 2 MB." textAlignment="CENTER" wrapText="true" />
+                </VBox>
+
+                <!-- Form Identitas & Penandatangan -->
+                <GridPane hgap="16.0" vgap="12.0" HBox.hgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
+
+                    <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="0">
+                        <Label styleClass="field-label" text="Nama Perusahaan / Instansi *" />
+                        <TextField fx:id="txtCompanyName" promptText="Contoh: PT. SIMASEC GUARD NUSANTARA" />
+                    </VBox>
+
+                    <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                        <Label styleClass="field-label" text="Alamat Kantor *" />
+                        <TextArea fx:id="txtCompanyAddress" minHeight="62.0" prefHeight="62.0" prefRowCount="2" promptText="Alamat lengkap kantor pusat" wrapText="true" />
+                    </VBox>
+
+                    <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                        <Label styleClass="field-label" text="No. Telepon" />
+                        <TextField fx:id="txtCompanyPhone" promptText="(021) 555-1234" />
+                    </VBox>
+                    <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <Label styleClass="field-label" text="Email Resmi" />
+                        <TextField fx:id="txtCompanyEmail" promptText="operasional@simasec.id" />
+                    </VBox>
+
+                    <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                        <Label styleClass="field-label" text="Kota Penandatanganan Laporan *" />
+                        <TextField fx:id="txtReportCity" promptText="Contoh: Jakarta Selatan" />
+                    </VBox>
+                    <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                        <Label styleClass="field-label" text="Nama Pejabat Penandatangan *" />
+                        <TextField fx:id="txtSignerName" promptText="Contoh: Rahmat Hidayat" />
+                    </VBox>
+
+                    <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
+                        <Label styleClass="field-label" text="Jabatan Penandatangan *" />
+                        <TextField fx:id="txtSignerTitle" promptText="Contoh: Direktur Operasional" />
+                    </VBox>
+                </GridPane>
+            </HBox>
+
+            <!-- Pratinjau Kop Surat Laporan -->
+            <VBox spacing="8.0" styleClass="section-top-divider">
+                <Label styleClass="field-label" text="Pratinjau Kop Surat Laporan" />
+                <VBox spacing="8.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 16px 20px;">
+                    <HBox alignment="CENTER_LEFT" spacing="16.0">
+                        <StackPane maxHeight="64.0" maxWidth="64.0" minHeight="64.0" minWidth="64.0" prefHeight="64.0" prefWidth="64.0">
+                            <ImageView fx:id="imgPreviewLogo" fitHeight="60.0" fitWidth="60.0" preserveRatio="true" />
+                        </StackPane>
+                        <VBox alignment="CENTER_LEFT" spacing="2.0" HBox.hgrow="ALWAYS">
+                            <Label fx:id="lblPrevCompany" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0F2747;" text="PT. SIMASEC GUARD NUSANTARA" wrapText="true" />
+                            <Label fx:id="lblPrevAddress" style="-fx-font-size: 12px; -fx-text-fill: #334155;" text="-" wrapText="true" />
+                            <Label fx:id="lblPrevContact" style="-fx-font-size: 11.5px; -fx-text-fill: #475569;" text="-" wrapText="true" />
+                        </VBox>
+                    </HBox>
+                    <Region prefHeight="2.0" style="-fx-background-color: #0F2747;" />
+                    <Region prefHeight="1.0" style="-fx-background-color: #64748B;" />
+                </VBox>
+            </VBox>
+        </VBox>
+
+        <!-- Row 2: Parameter Operasional & Keamanan -->
+        <GridPane hgap="20.0" vgap="20.0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50.0" />
+                <ColumnConstraints percentWidth="50.0" />
+            </columnConstraints>
+
+            <VBox spacing="14.0" styleClass="card" GridPane.columnIndex="0">
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <StackPane fx:id="icoOps" />
+                    <Label styleClass="form-section-title" text="Parameter Operasional &amp; Peringatan Dashboard" />
+                </HBox>
+
+                <VBox spacing="5.0">
+                    <Label styleClass="field-label" text="Toleransi Keterlambatan Absensi (Menit)" />
+                    <TextField fx:id="txtToleransiTelat" promptText="Contoh: 15" styleClass="mono-text" />
+                    <Label styleClass="field-hint" text="Menit kelonggaran setelah jam masuk shift sebelum berstatus Terlambat." />
+                </VBox>
+
+                <GridPane hgap="12.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
+                    <VBox spacing="5.0" GridPane.columnIndex="0">
+                        <Label styleClass="field-label" text="Peringatan Kontrak (Hari)" />
+                        <TextField fx:id="txtWarnKontrak" promptText="30" styleClass="mono-text" />
+                    </VBox>
+                    <VBox spacing="5.0" GridPane.columnIndex="1">
+                        <Label styleClass="field-label" text="Peringatan Sertifikat (Hari)" />
+                        <TextField fx:id="txtWarnSertifikat" promptText="30" styleClass="mono-text" />
+                    </VBox>
+                </GridPane>
+
+                <GridPane hgap="12.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
+                    <VBox spacing="5.0" GridPane.columnIndex="0">
+                        <Label styleClass="field-label" text="Ambang Batas Skor SPK (%)" />
+                        <TextField fx:id="txtAmbangSpk" promptText="75" styleClass="mono-text" />
+                    </VBox>
+                    <VBox spacing="5.0" GridPane.columnIndex="1">
+                        <Label styleClass="field-label" text="Durasi Default Kontrak (Bln)" />
+                        <TextField fx:id="txtDefaultKontrakBln" promptText="12" styleClass="mono-text" />
+                    </VBox>
+                </GridPane>
+
+                <VBox spacing="5.0">
+                    <Label styleClass="field-label" text="Batas Maksimal Lama Pengajuan Izin (Hari)" />
+                    <TextField fx:id="txtMaxLamaIzin" promptText="7" styleClass="mono-text" />
+                    <Label styleClass="field-hint" text="Batas durasi maksimal dalam satu pengajuan izin personel." />
+                </VBox>
+            </VBox>
+
+            <VBox spacing="14.0" styleClass="card" GridPane.columnIndex="1">
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <StackPane fx:id="icoSec" />
+                    <Label styleClass="form-section-title" text="Kebijakan Keamanan &amp; Informasi Sistem" />
+                </HBox>
+
+                <VBox spacing="5.0">
+                    <Label styleClass="field-label" text="Panjang Minimum Password User (Karakter)" />
+                    <TextField fx:id="txtMinPass" promptText="8" styleClass="mono-text" />
+                    <Label styleClass="field-hint" text="Berlaku saat membuat akun baru atau mengganti password di User Management." />
+                </VBox>
+
+                <CheckBox fx:id="chkPassAlphanumeric" text="Wajib kombinasi huruf dan angka pada password" />
+
+                <GridPane hgap="12.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
+                    <VBox spacing="5.0" GridPane.columnIndex="0">
+                        <Label styleClass="field-label" text="Maks. Login Gagal (Kali)" />
+                        <TextField fx:id="txtMaxLoginAttempts" promptText="5" styleClass="mono-text" />
+                    </VBox>
+                    <VBox spacing="5.0" GridPane.columnIndex="1">
+                        <Label styleClass="field-label" text="Durasi Kunci Akun (Menit)" />
+                        <TextField fx:id="txtLockoutMinutes" promptText="15" styleClass="mono-text" />
+                    </VBox>
+                </GridPane>
+
+                <VBox spacing="6.0" styleClass="section-top-divider">
+                    <Label styleClass="field-label" text="Informasi Sistem &amp; Basis Data" />
+                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                        <Label styleClass="field-hint" text="Versi Aplikasi: SIMASEC" />
+                        <Label fx:id="lblAppVersion" styleClass="badge, badge-info" text="v2.0.0" />
+                    </HBox>
+                    <Label fx:id="lblDbStatus" styleClass="field-hint" text="Database: simasec (MySQL/MariaDB)" />
+                    <Label fx:id="lblSystemStats" styleClass="field-hint" text="Ringkasan: Memuat statistik..." />
+                </VBox>
+            </VBox>
+        </GridPane>
+    </VBox>
+</ScrollPane>

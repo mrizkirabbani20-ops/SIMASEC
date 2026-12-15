@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.simasec.Operasional.AbsensiController">
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="16.0">
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label styleClass="page-title" text="Absensi" />
+            <Label styleClass="page-subtitle" text="Kelola dan pantau rekap kehadiran harian personel security outsourcing." />
+        </VBox>
+        <Button fx:id="btnTambah" onAction="#handleTambah" styleClass="btn-primary" text="Input Absensi" />
+    </HBox>
+
+    <GridPane hgap="14.0" vgap="14.0">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="20.0" />
+            <ColumnConstraints percentWidth="20.0" />
+            <ColumnConstraints percentWidth="20.0" />
+            <ColumnConstraints percentWidth="20.0" />
+            <ColumnConstraints percentWidth="20.0" />
+        </columnConstraints>
+        <VBox spacing="10.0" styleClass="card-compact" GridPane.columnIndex="0">
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="kpi-label" text="Total" />
+                <Region HBox.hgrow="ALWAYS" />
+                <StackPane fx:id="icoKpiTotal" styleClass="kpi-icon-box, kpi-icon-info" />
+            </HBox>
+            <HBox alignment="BASELINE_LEFT">
+                <Label fx:id="lblTotal" styleClass="kpi-value" text="0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="kpi-sub" text="Personel" />
+            </HBox>
+        </VBox>
+        <VBox spacing="10.0" styleClass="card-compact" GridPane.columnIndex="1">
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="kpi-label" text="Hadir" />
+                <Region HBox.hgrow="ALWAYS" />
+                <StackPane fx:id="icoKpiHadir" styleClass="kpi-icon-box, kpi-icon-success" />
+            </HBox>
+            <HBox alignment="BASELINE_LEFT">
+                <Label fx:id="lblHadir" styleClass="kpi-value" text="0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblHadirPct" styleClass="kpi-trend-success" text="0%" />
+            </HBox>
+        </VBox>
+        <VBox spacing="10.0" styleClass="card-compact" GridPane.columnIndex="2">
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="kpi-label" text="Terlambat" />
+                <Region HBox.hgrow="ALWAYS" />
+                <StackPane fx:id="icoKpiTerlambat" styleClass="kpi-icon-box, kpi-icon-warning" />
+            </HBox>
+            <HBox alignment="BASELINE_LEFT">
+                <Label fx:id="lblTerlambat" styleClass="kpi-value" text="0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblTerlambatPct" styleClass="kpi-trend-warning" text="0%" />
+            </HBox>
+        </VBox>
+        <VBox spacing="10.0" styleClass="card-compact" GridPane.columnIndex="3">
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="kpi-label" text="Izin" />
+                <Region HBox.hgrow="ALWAYS" />
+                <StackPane fx:id="icoKpiIzin" styleClass="kpi-icon-box, kpi-icon-info" />
+            </HBox>
+            <HBox alignment="BASELINE_LEFT">
+                <Label fx:id="lblIzin" styleClass="kpi-value" text="0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblIzinPct" styleClass="kpi-trend-info" text="0%" />
+            </HBox>
+        </VBox>
+        <VBox spacing="10.0" styleClass="card-compact" GridPane.columnIndex="4">
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="kpi-label" text="Alpa" />
+                <Region HBox.hgrow="ALWAYS" />
+                <StackPane fx:id="icoKpiAlpa" styleClass="kpi-icon-box, kpi-icon-error" />
+            </HBox>
+            <HBox alignment="BASELINE_LEFT">
+                <Label fx:id="lblAlpa" styleClass="kpi-value" text="0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblAlpaPct" styleClass="kpi-trend-error" text="0%" />
+            </HBox>
+        </VBox>
+    </GridPane>
+
+    <VBox styleClass="table-card" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="unified-toolbar">
+            <TextField fx:id="txtSearch" promptText="Cari nama security..." HBox.hgrow="ALWAYS" />
+            <ComboBox fx:id="cbLokasi" prefWidth="170.0" />
+            <ComboBox fx:id="cbShift" prefWidth="135.0" />
+            <ComboBox fx:id="cbStatus" prefWidth="145.0" />
+            <Button onAction="#handleReset" styleClass="btn-secondary" text="Reset" />
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card-header-bar" style="-fx-background-color: #F8FAFC;">
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #334155;" text="Rekap Kehadiran Harian" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#handlePrevDay" styleClass="btn-icon" text="&lt;" />
+            <DatePicker fx:id="dpTanggal" prefWidth="150.0" />
+            <Button onAction="#handleNextDay" styleClass="btn-icon" text="&gt;" />
+        </HBox>
+
+        <TableView fx:id="tableView" styleClass="simasec-table" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNo" minWidth="56.0" maxWidth="68.0" prefWidth="60.0" text="NO" />
+                <TableColumn fx:id="colNama" minWidth="75.0" prefWidth="250.0" text="SECURITY" />
+                <TableColumn fx:id="colLokasi" minWidth="75.0" prefWidth="250.0" text="LOKASI" />
+                <TableColumn fx:id="colShift" minWidth="75.0" prefWidth="220.0" text="SHIFT" />
+                <TableColumn fx:id="colMasuk" minWidth="70.0" maxWidth="85.0" prefWidth="78.0" text="MASUK" />
+                <TableColumn fx:id="colPulang" minWidth="70.0" maxWidth="85.0" prefWidth="78.0" text="PULANG" />
+                <TableColumn fx:id="colStatus" minWidth="100.0" maxWidth="120.0" prefWidth="110.0" text="STATUS" />
+                <TableColumn fx:id="colAksi" minWidth="126.0" maxWidth="140.0" prefWidth="132.0" text="AKSI" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+        <StackPane fx:id="paginationHost" />
+    </VBox>
+</VBox>
