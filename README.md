@@ -184,9 +184,58 @@ You can override these defaults using environment variables or Java system prope
 
 ## 💡 Usage
 
-1. **Login**: Launch the application to open the Login screen. Enter a valid username and password from your `users` table (with optional *Remember Me* username saving) and click **Login**.
+1. **Login**: Launch the application to open the Login screen. Enter a valid corporate email (or username alias) and password from your `users` table (with optional *Remember Me* username saving) and click **Login**.
 2. **Dashboard**: After authentication, the main `AppShell` opens on the **Dashboard**, displaying KPI summaries, attendance progress, expiring document alerts, today's shift schedule, and recent activities.
-3. **Navigation**: Use the collapsible left sidebar to switch between **Master Data**, **Operasional**, **Dokumen**, **Laporan**, and **Pengaturan Sistem**.
+3. **Navigation**: Use the collapsible left sidebar to switch between **Master Data**, **Operasional**, **Dokumen**, **Laporan**, and **Pengaturan Sistem** (visible modules and actions adapt to your role).
+
+---
+
+## 🔐 Roles & Permissions
+
+SIMASEC enforces role-based access control (`AuthorizationService`) with **3 fixed roles**:
+
+| Role | Code | Access Scope |
+| :--- | :--- | :--- |
+| **Super Admin** | `SUPERADMIN` | **Full Access** across all modules, including Master Data (with SPK Criteria CRUD), Operational & Leave Approval, Documents, Reports (View/Export/Print), User Management, Audit Logs, and System Settings. |
+| **Admin Operasional** | `ADMIN_OPERASIONAL` | **Operational & Master Management**: Full CRUD on Master Data (*Kriteria SPK* is **read-only**), full CRUD on Operational modules + Leave Approval, full CRUD on Documents (Certifications & Contracts), and Reports (View, Export CSV, Print). Cannot manage users or system settings. |
+| **Operator** | `OPERATOR` | **Frontline / Read & Input**: Read-only access to Dashboard, Master Data, Placement, Schedule, Documents, and Reports (View only). Can **View & Create** Attendance (*Absensi*) and Leave/Permission requests (*Cuti & Izin*), without update, delete, or approval permissions. |
+
+---
+
+## 👤 User Accounts
+
+The seed data in `database/simasec.sql` includes the following accounts. `AuthRepository` supports logging in using either the **Corporate Email** or the **Username Alias**:
+
+| Role | Full Name | Corporate Email | Username Alias | Password | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `SUPERADMIN` | Rahmat Hidayat | `superadmin@simasec.id` | `superadmin` | *PBKDF2-hashed in `simasec.sql` (replace with your password)* | `ACTIVE` |
+| `ADMIN_OPERASIONAL` | Admin Operasional | `operasional@simasec.id` | `admin` | *PBKDF2-hashed in `simasec.sql` (replace with your password)* | `ACTIVE` |
+| `OPERATOR` | Bagus Pratama | `operator@simasec.id` | `petugas` | *PBKDF2-hashed in `simasec.sql` (replace with your password)* | `ACTIVE` |
+
+> **Note:** Passwords are stored using PBKDF2 (`pbkdf2$65536$...`) in the `users` table. Super Admin can create, update, deactivate, or reset user accounts from the **Dashboard** user management panel.
+
+---
+
+## 🔄 Workflow
+
+```mermaid
+flowchart LR
+    A["1. Login (Auth & Role)"] --> B["2. Master Data Setup"]
+    B --> C["3. Competency & SPK Criteria"]
+    C --> D["4. SAW Placement Recommendation"]
+    D --> E["5. Placement & Shift Scheduling"]
+    E --> F["6. Daily Attendance & Leave/Permission"]
+    F --> G["7. Contract & Certification Monitoring"]
+    G --> H["8. Reports (JasperReports / CSV / Print)"]
+```
+
+1. **Authentication (`Login`)**: Users sign in with corporate email/alias and password; `SessionManager` loads the user's role (`SUPERADMIN`, `ADMIN_OPERASIONAL`, or `OPERATOR`) and records the login in `audit_log`.
+2. **Master Data Setup**: Admin configures Clients, Work Locations, Positions (*Jabatan*), Shifts, and Security Personnel (*Data Security*).
+3. **SPK Criteria & Competency Assessment**: Super Admin defines SPK criteria weights/scales (*Kriteria SPK*), and personnel are scored via *Penilaian Kompetensi*.
+4. **SAW Placement Recommendation & Placement**: `SpkService` calculates **Simple Additive Weighting (SAW)** scores against location area standards (*Rekomendasi Penempatan*) to assist creating official Placements (*Penempatan*).
+5. **Scheduling, Attendance & Leave**: Personnel are assigned to shift schedules (*Jadwal*); daily attendance (*Absensi*) and leave/permission requests (*Cuti dan Izin*) are recorded by Operators/Admins and approved by Admin Operasional/Super Admin.
+6. **Document Monitoring**: Contracts (*Kontrak*) and Certifications (*Sertifikasi*) are tracked with automatic expiration alerts (60 days for contracts, 90 days for certifications).
+7. **Reporting & Audit**: Authorized users generate, print, or export CSV reports across all 7 report modules in *Pusat Laporan*.
 
 ---
 
