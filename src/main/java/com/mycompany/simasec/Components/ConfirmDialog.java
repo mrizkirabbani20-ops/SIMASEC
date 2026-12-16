@@ -46,6 +46,109 @@ public final class ConfirmDialog {
         return showDialog(DialogKind.CONFIRM, owner, title, message);
     }
 
+    /**
+     * Memilih orientasi cetak laporan: {@code Boolean.TRUE} untuk Portrait Penuh,
+     * {@code Boolean.FALSE} untuk Landscape, atau {@code null} jika dibatalkan.
+     */
+    public static Boolean choosePrintOrientation(Window owner) {
+        final Boolean[] choice = {null};
+
+        Stage dialog = new Stage(StageStyle.TRANSPARENT);
+        dialog.initModality(Modality.APPLICATION_MODAL);
+        if (owner != null) {
+            dialog.initOwner(owner);
+        }
+
+        StackPane iconBadge = new StackPane(IconHelper.icon(IconHelper.DESCRIPTION, 22, "#1D4ED8"));
+        iconBadge.setMinSize(44, 44);
+        iconBadge.setPrefSize(44, 44);
+        iconBadge.setMaxSize(44, 44);
+        iconBadge.setStyle("-fx-background-color: #EFF6FF; -fx-background-radius: 12px;");
+
+        Label lblTitle = new Label("Pilih Orientasi Cetak");
+        lblTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0F172A;");
+
+        Label lblMessage = new Label("Pilih tata letak kertas sebelum membuka pratinjau cetak. Mode Portrait Penuh menyesuaikan lebar kolom dan menempelkan footer di bagian paling bawah kertas.");
+        lblMessage.setWrapText(true);
+        lblMessage.setStyle("-fx-font-size: 13px; -fx-text-fill: #475569; -fx-line-spacing: 3px;");
+
+        VBox textCol = new VBox(6, lblTitle, lblMessage);
+        HBox.setHgrow(textCol, Priority.ALWAYS);
+
+        HBox body = new HBox(16, iconBadge, textCol);
+        body.setAlignment(Pos.TOP_LEFT);
+
+        Button btnCancel = new Button("Batal");
+        btnCancel.setMinWidth(Region.USE_PREF_SIZE);
+        btnCancel.setStyle("-fx-background-color: #FFFFFF; -fx-text-fill: #334155; "
+                + "-fx-border-color: #CBD5E1; -fx-border-width: 1px; -fx-border-radius: 8px; "
+                + "-fx-background-radius: 8px; -fx-font-size: 13px; -fx-font-weight: bold; "
+                + "-fx-padding: 8px 14px; -fx-cursor: hand;");
+        btnCancel.setOnAction(e -> {
+            choice[0] = null;
+            dialog.close();
+        });
+
+        Button btnPortrait = new Button("Portrait (A4 Penuh)");
+        btnPortrait.setMinWidth(Region.USE_PREF_SIZE);
+        styleSolidButton(btnPortrait, "#1D4ED8", "#1E40AF");
+        btnPortrait.setOnAction(e -> {
+            choice[0] = Boolean.TRUE;
+            dialog.close();
+        });
+
+        Button btnLandscape = new Button("Landscape (A4)");
+        btnLandscape.setMinWidth(Region.USE_PREF_SIZE);
+        styleSolidButton(btnLandscape, "#0F2747", "#1E3A5F");
+        btnLandscape.setOnAction(e -> {
+            choice[0] = Boolean.FALSE;
+            dialog.close();
+        });
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        HBox footer = new HBox(8, btnCancel, spacer, btnPortrait, btnLandscape);
+        footer.setAlignment(Pos.CENTER_RIGHT);
+        footer.setPadding(new Insets(14, 0, 0, 0));
+        footer.setStyle("-fx-border-color: #E2E8F0 transparent transparent transparent; -fx-border-width: 1px 0 0 0;");
+
+        VBox card = new VBox(18, body, footer);
+        card.setMinWidth(440);
+        card.setPrefWidth(480);
+        card.setMaxWidth(510);
+        card.setPadding(new Insets(22, 24, 20, 24));
+        card.setStyle("-fx-background-color: #FFFFFF; "
+                + "-fx-border-color: #E2E8F0; -fx-border-width: 1px; "
+                + "-fx-border-radius: 14px; -fx-background-radius: 14px; "
+                + "-fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.22), 26, 0.15, 0, 8);");
+
+        StackPane wrapper = new StackPane(card);
+        wrapper.setPadding(new Insets(24));
+        wrapper.setStyle("-fx-background-color: transparent;");
+
+        Scene scene = new Scene(wrapper);
+        scene.setFill(Color.TRANSPARENT);
+        scene.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.ESCAPE) {
+                choice[0] = null;
+                dialog.close();
+            }
+        });
+
+        dialog.setScene(scene);
+        dialog.setOnShown(e -> {
+            if (owner != null) {
+                dialog.setX(owner.getX() + (owner.getWidth() - dialog.getWidth()) / 2.0);
+                dialog.setY(owner.getY() + (owner.getHeight() - dialog.getHeight()) / 2.0);
+            } else {
+                dialog.centerOnScreen();
+            }
+            btnLandscape.requestFocus();
+        });
+        dialog.showAndWait();
+        return choice[0];
+    }
+
     private static boolean showDialog(DialogKind kind, Window owner, String title, String message) {
         final boolean[] result = {false};
 

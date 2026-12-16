@@ -37,14 +37,19 @@ import javax.imageio.ImageIO;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
+import net.sf.jasperreports.engine.JRBand;
+import net.sf.jasperreports.engine.JRElement;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRMapCollectionDataSource;
+import net.sf.jasperreports.engine.design.JasperDesign;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
 import net.sf.jasperreports.engine.print.JRPrinterAWT;
+import net.sf.jasperreports.engine.type.OrientationEnum;
+import net.sf.jasperreports.engine.xml.JRXmlLoader;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
@@ -72,8 +77,12 @@ public final class JasperReportUtil {
             return;
         }
         if (table == null) return;
+        Boolean portraitChoice = ConfirmDialog.choosePrintOrientation(owner);
+        if (portraitChoice == null) return;
+        final boolean portrait = portraitChoice;
+
         List<Map<String, ?>> rows = extractRows(table, allItems);
-        AsyncUtil.runAsync(() -> fillReport(jrxmlResource, title, subtitle, rows),
+        AsyncUtil.runAsync(() -> fillReport(jrxmlResource, title, subtitle, rows, portrait),
                 print -> SwingUtilities.invokeLater(() -> {
                     String safeTitle = (title != null && !title.isBlank()) ? title : "Laporan SIMASEC";
                     print.setName(safeTitle);
@@ -145,7 +154,7 @@ public final class JasperReportUtil {
                                 double availH = Math.max(1.0, pageFormat.getImageableHeight());
                                 double scale = Math.min(availW / pw, availH / ph);
                                 double offsetX = availX + (availW - pw * scale) / 2.0;
-                                double offsetY = availY + (availH - ph * scale) / 2.0;
+                                double offsetY = availY;
 
                                 PageFormat unclippedPf = new PageFormat();
                                 Paper paper = new Paper();
@@ -191,7 +200,12 @@ public final class JasperReportUtil {
 
     public static JasperPrint fillReport(String jrxmlResource, String title, String subtitle,
                                          List<Map<String, ?>> rows) throws JRException {
-        JasperReport report = getCompiledReport(jrxmlResource);
+        return fillReport(jrxmlResource, title, subtitle, rows, false);
+    }
+
+    public static JasperPrint fillReport(String jrxmlResource, String title, String subtitle,
+                                         List<Map<String, ?>> rows, boolean portrait) throws JRException {
+        JasperReport report = getCompiledReport(jrxmlResource, portrait);
         SystemSettingModel settings = SystemSettingService.getEffectiveSettings();
         LocalDateTime now = LocalDateTime.now();
 
@@ -239,8 +253,9 @@ public final class JasperReportUtil {
         return JasperFillManager.fillReport(report, params, ds);
     }
 
-    private static JasperReport getCompiledReport(String jrxmlResource) throws JRException {
-        JasperReport cached = REPORT_CACHE.get(jrxmlResource);
+    private static JasperReport getCompiledReport(String jrxmlResource, boolean portrait) throws JRException {
+        String cacheKey = portrait ? jrxmlResource + "#PORTRAIT" : jrxmlResource;
+        JasperReport cached = REPORT_CACHE.get(cacheKey);
         if (cached != null) {
             return cached;
         }
@@ -248,8 +263,30 @@ public final class JasperReportUtil {
         if (in == null) {
             throw new JRException("Template JRXML tidak ditemukan: " + jrxmlResource);
         }
-        JasperReport compiled = JasperCompileManager.compileReport(in);
-        REPORT_CACHE.put(jrxmlResource, compiled);
+        JasperReport compiled;
+        if (!portrait) {
+            compiled = JasperCompileManager.compileReport(in);
+        } else {
+            JasperDesign design = JRXmlLoader.load(in);
+            double origColW = Math.max(1.0, design.getColumnWidth());
+            double targetColW = 555.0; // 595 - leftMargin(20) - rightMargin(20)
+            double scaleX = targetColW / origColW;
+            design.setPageWidth(595);
+            design.setPageHeight(842);
+            design.setColumnWidth(555);
+            design.setOrientation(OrientationEnum.PORTRAIT);
+            for (JRBand band : design.getAllBands()) {
+                if (band == null) continue;
+                for (JRElement el : band.getElements()) {
+                    int newX = (int) Math.round(el.getX() * scaleX);
+                    int newW = (int) Math.max(1, Math.round(el.getWidth() * scaleX));
+                    el.setX(newX);
+                    el.setWidth(newW);
+                }
+            }
+            compiled = JasperCompileManager.compileReport(design);
+        }
+        REPORT_CACHE.put(cacheKey, compiled);
         return compiled;
     }
 
