@@ -46,7 +46,7 @@ public class MasterDataRepository {
                 + "LEFT JOIN jabatan j ON j.kode_jabatan = s.kode_jabatan "
                 + "ORDER BY s.nama_lengkap ASC";
         try (Connection conn = DatabaseConnection.getConnection()) {
-            OperasionalRepository.syncSecurityCutiStatuses(conn);
+            OperasionalRepository.syncSecurityIzinStatuses(conn);
             try (PreparedStatement ps = conn.prepareStatement(sql);
                  ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {

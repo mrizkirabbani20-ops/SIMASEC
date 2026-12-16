@@ -3,7 +3,7 @@ package com.mycompany.simasec.Operasional;
 import com.mycompany.simasec.Components.ConfirmDialog;
 import com.mycompany.simasec.Components.IconHelper;
 import com.mycompany.simasec.Core.NavigationManager;
-import com.mycompany.simasec.Model.CutiIzinModel;
+import com.mycompany.simasec.Model.PengajuanIzinModel;
 import com.mycompany.simasec.Model.SecurityModel;
 import com.mycompany.simasec.Repository.MasterDataRepository;
 import com.mycompany.simasec.Repository.OperasionalRepository;
@@ -33,7 +33,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.FileChooser;
 import javafx.util.StringConverter;
 
-public class TambahCutiDanIzinController {
+public class TambahPengajuanIzinController {
 
     @FXML private Label lblTitle, lblFile;
     @FXML private TextField txtNomor, txtLama;
@@ -50,7 +50,7 @@ public class TambahCutiDanIzinController {
     private String existingStatus = "Pending";
     private String existingFilePath;
     private File selectedFile;
-    private CutiIzinModel editTarget;
+    private PengajuanIzinModel editTarget;
     private List<SecurityModel> allSecurities = new ArrayList<>();
     private Set<String> activeCutiNiks = new HashSet<>();
     private FilteredList<SecurityModel> filteredSecurities;
@@ -80,18 +80,18 @@ public class TambahCutiDanIzinController {
 
         AsyncUtil.runAsync(() -> new Object[]{
                 masterRepo.findAllSecurity(),
-                opRepo.findAllCutiIzin(),
-                isEdit ? null : opRepo.generateNextNomorCuti(LocalDate.now().getYear())
+                opRepo.findAllPengajuanIzin(),
+                isEdit ? null : opRepo.generateNextNomorPengajuanIzin(LocalDate.now().getYear())
         }, res -> {
             @SuppressWarnings("unchecked") List<SecurityModel> secs = (List<SecurityModel>) res[0];
-            @SuppressWarnings("unchecked") List<CutiIzinModel> cutiList = (List<CutiIzinModel>) res[1];
+            @SuppressWarnings("unchecked") List<PengajuanIzinModel> cutiList = (List<PengajuanIzinModel>) res[1];
             allSecurities = secs;
             LocalDate today = LocalDate.now();
             activeCutiNiks = cutiList.stream()
                     .filter(c -> "Disetujui".equalsIgnoreCase(c.getStatusPengajuan())
                             && c.getTanggalMulai() != null && c.getTanggalSelesai() != null
                             && !today.isBefore(c.getTanggalMulai()) && !today.isAfter(c.getTanggalSelesai()))
-                    .map(CutiIzinModel::getNik)
+                    .map(PengajuanIzinModel::getNik)
                     .collect(Collectors.toSet());
             refreshSecurityCombo();
             if (res[2] != null && !isEdit) {
@@ -177,7 +177,7 @@ public class TambahCutiDanIzinController {
         }
     }
 
-    public void isiUntukEdit(CutiIzinModel m) {
+    public void isiUntukEdit(PengajuanIzinModel m) {
         this.isEdit = true;
         this.editTarget = m;
         this.existingStatus = m.getStatusPengajuan();
@@ -230,18 +230,18 @@ public class TambahCutiDanIzinController {
             return;
         }
 
-        CutiIzinModel m = new CutiIzinModel();
+        PengajuanIzinModel m = new PengajuanIzinModel();
         m.setNomorPengajuan(txtNomor.getText());
         m.setNik(cbSecurity.getValue().getNik());
         m.setJenisPengajuan(cbJenis.getValue());
         m.setTanggalMulai(dpMulai.getValue());
         m.setTanggalSelesai(dpSelesai.getValue());
-        m.setLamaCuti((int) lama);
+        m.setLamaIzin((int) lama);
         m.setAlasan(ValidationUtil.safeTrim(txtAlasan.getText()));
         m.setStatusPengajuan(isEdit ? existingStatus : "Pending");
 
         btnSimpan.setDisable(true);
-        AsyncUtil.runAsync(() -> opRepo.hasOverlappingCuti(m.getNik(), m.getTanggalMulai(), m.getTanggalSelesai(), isEdit ? m.getNomorPengajuan() : ""), overlap -> {
+        AsyncUtil.runAsync(() -> opRepo.hasOverlappingPengajuanIzin(m.getNik(), m.getTanggalMulai(), m.getTanggalSelesai(), isEdit ? m.getNomorPengajuan() : ""), overlap -> {
             if (overlap) {
                 btnSimpan.setDisable(false);
                 ConfirmDialog.warning(txtNomor.getScene().getWindow(), "Tanggal Bentrok",
@@ -252,10 +252,10 @@ public class TambahCutiDanIzinController {
                 try {
                     String path = existingFilePath;
                     if (selectedFile != null) {
-                        path = FileUploadUtil.copyToDirectory(selectedFile, AppConfig.DIR_DOKUMEN_CUTI, m.getNomorPengajuan(), 10L * 1024 * 1024);
+                        path = FileUploadUtil.copyToDirectory(selectedFile, AppConfig.DIR_DOKUMEN_IZIN, m.getNomorPengajuan(), 10L * 1024 * 1024);
                     }
                     m.setFilePengajuan(path);
-                    opRepo.saveCutiIzin(m, isEdit);
+                    opRepo.savePengajuanIzin(m, isEdit);
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
@@ -275,8 +275,8 @@ public class TambahCutiDanIzinController {
 
     @FXML
     private void handleBatal() {
-        NavigationManager.getInstance().navigate("cuti",
-                "/com/mycompany/simasec/views/operasional/CutiDanIzin.fxml",
+        NavigationManager.getInstance().navigate("pengajuan-izin",
+                "/com/mycompany/simasec/views/operasional/PengajuanIzin.fxml",
                 "Operasional", "Pengajuan Izin", null);
     }
 }

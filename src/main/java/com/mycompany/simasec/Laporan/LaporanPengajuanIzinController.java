@@ -6,7 +6,7 @@ import com.mycompany.simasec.Components.TableCellHelper;
 import com.mycompany.simasec.Core.NavigationManager;
 import com.mycompany.simasec.Model.Permission;
 import com.mycompany.simasec.Service.AuthorizationService;
-import com.mycompany.simasec.Model.CutiIzinModel;
+import com.mycompany.simasec.Model.PengajuanIzinModel;
 import com.mycompany.simasec.Repository.OperasionalRepository;
 import com.mycompany.simasec.Utils.AsyncUtil;
 import com.mycompany.simasec.Utils.DateUtil;
@@ -27,18 +27,18 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.StackPane;
 
-public class LaporanCutiDanIzinController {
+public class LaporanPengajuanIzinController {
 
     @FXML private Button btnKembali, btnCetak, btnPdf;
     @FXML private ComboBox<LaporanPenempatanController.PeriodeOption> cbPeriode;
     @FXML private ComboBox<String> cbJenis, cbStatus;
-    @FXML private TableView<CutiIzinModel> tableView;
-    @FXML private TableColumn<CutiIzinModel, String> colNo, colNama, colJenis, colMulai, colSelesai, colStatus;
+    @FXML private TableView<PengajuanIzinModel> tableView;
+    @FXML private TableColumn<PengajuanIzinModel, String> colNo, colNama, colJenis, colMulai, colSelesai, colStatus;
     @FXML private StackPane paginationHost;
 
     private final OperasionalRepository repo = new OperasionalRepository();
-    private final PaginationComponent<CutiIzinModel> pagination = new PaginationComponent<>();
-    private List<CutiIzinModel> masterList = new ArrayList<>();
+    private final PaginationComponent<PengajuanIzinModel> pagination = new PaginationComponent<>();
+    private List<PengajuanIzinModel> masterList = new ArrayList<>();
 
     @FXML
     private void initialize() {
@@ -95,7 +95,7 @@ public class LaporanCutiDanIzinController {
         cbJenis.valueProperty().addListener((o, a, b) -> applyFilter());
         cbStatus.valueProperty().addListener((o, a, b) -> applyFilter());
 
-        AsyncUtil.runAsync(repo::findAllCutiIzin, list -> {
+        AsyncUtil.runAsync(repo::findAllPengajuanIzin, list -> {
             masterList = list;
             applyFilter();
         }, err -> {
@@ -106,7 +106,7 @@ public class LaporanCutiDanIzinController {
         LaporanPenempatanController.PeriodeOption pr = cbPeriode.getValue();
         String jn = cbJenis.getValue();
         String st = cbStatus.getValue();
-        List<CutiIzinModel> filtered = masterList.stream().filter(m -> {
+        List<PengajuanIzinModel> filtered = masterList.stream().filter(m -> {
             boolean matchPr = true;
             if (pr != null && pr.ym != null && m.getTanggalMulai() != null) {
                 LocalDate pStart = pr.ym.atDay(1);
@@ -131,7 +131,7 @@ public class LaporanCutiDanIzinController {
     @FXML
     private void handleExportPdf() {
         JasperReportUtil.exportToPdf(tableView, pagination.getAllItems(),
-                "/com/mycompany/simasec/reports/LaporanCutiDanIzin.jrxml",
+                "/com/mycompany/simasec/reports/LaporanPengajuanIzin.jrxml",
                 "Laporan Pengajuan Izin",
                 "Rekapitulasi pengajuan dan status persetujuan izin personel security",
                 "Laporan_Pengajuan_Izin",
@@ -141,7 +141,7 @@ public class LaporanCutiDanIzinController {
     @FXML
     private void handleCetak() {
         JasperReportUtil.previewReport(tableView, pagination.getAllItems(),
-                "/com/mycompany/simasec/reports/LaporanCutiDanIzin.jrxml",
+                "/com/mycompany/simasec/reports/LaporanPengajuanIzin.jrxml",
                 "Laporan Pengajuan Izin",
                 "Rekapitulasi pengajuan dan status persetujuan izin personel security",
                 tableView.getScene().getWindow());

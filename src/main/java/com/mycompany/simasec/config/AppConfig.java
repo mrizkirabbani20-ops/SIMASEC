@@ -20,7 +20,7 @@ public final class AppConfig {
     public static final int DOKUMEN_REPORT_EXPIRING_DAYS = 30;
 
     public static final String DIR_FOTO_PROFIL = "foto_profil";
-    public static final String DIR_DOKUMEN_CUTI = "dokumen_cuti";
+    public static final String DIR_DOKUMEN_IZIN = "dokumen_izin";
     public static final String DIR_DOKUMEN_KONTRAK = "dokumen_kontrak";
     public static final String DIR_DOKUMEN_SERTIFIKAT = "dokumen_sertifikat";
 

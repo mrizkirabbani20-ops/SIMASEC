@@ -4,7 +4,7 @@ import com.mycompany.simasec.Components.ConfirmDialog;
 import com.mycompany.simasec.Components.IconHelper;
 import com.mycompany.simasec.Components.StatusBadge;
 import com.mycompany.simasec.Core.NavigationManager;
-import com.mycompany.simasec.Model.CutiIzinModel;
+import com.mycompany.simasec.Model.PengajuanIzinModel;
 import com.mycompany.simasec.Model.Permission;
 import com.mycompany.simasec.Repository.OperasionalRepository;
 import com.mycompany.simasec.Service.AuthorizationService;
@@ -17,14 +17,14 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 
-public class DetailCutiDanIzinController {
+public class DetailPengajuanIzinController {
 
     @FXML private Label lblSecurity, lblNik, lblJabatan, lblNomor, lblJenis, lblMulai, lblSelesai, lblLamaHeader, lblLama, lblLokasi, lblAlasan, lblFile, lblFileMeta;
     @FXML private StackPane badgeHost, icoHeader, icoPersonel, icoPeriode, icoLampiran;
     @FXML private Button btnKembali, btnEdit, btnSetujui, btnTolak, btnBukaFile;
 
     private final OperasionalRepository repo = new OperasionalRepository();
-    private CutiIzinModel current;
+    private PengajuanIzinModel current;
 
     @FXML
     private void initialize() {
@@ -39,7 +39,7 @@ public class DetailCutiDanIzinController {
         icoLampiran.getChildren().setAll(IconHelper.icon(IconHelper.DESCRIPTION, 20, "#325F9E"));
     }
 
-    public void isiDetail(CutiIzinModel m) {
+    public void isiDetail(PengajuanIzinModel m) {
         this.current = m;
         lblSecurity.setText(m.getNamaSecurity() != null ? m.getNamaSecurity() : "-");
         lblNik.setText(m.getNik() != null ? m.getNik() : "-");
@@ -49,8 +49,8 @@ public class DetailCutiDanIzinController {
         lblJenis.setText(m.getJenisPengajuan() != null ? m.getJenisPengajuan() : "-");
         lblMulai.setText(DateUtil.formatDate(m.getTanggalMulai()));
         lblSelesai.setText(DateUtil.formatDate(m.getTanggalSelesai()));
-        lblLamaHeader.setText(m.getLamaCuti() + " Hari");
-        lblLama.setText(m.getLamaCuti() + " Hari Kalender");
+        lblLamaHeader.setText(m.getLamaIzin() + " Hari");
+        lblLama.setText(m.getLamaIzin() + " Hari Kalender");
         lblLokasi.setText(m.getNamaLokasi() != null && !m.getNamaLokasi().isBlank() ? m.getNamaLokasi() : "-");
         lblAlasan.setText(m.getAlasan() != null ? m.getAlasan() : "-");
 
@@ -94,7 +94,7 @@ public class DetailCutiDanIzinController {
         if (!ConfirmDialog.confirm(lblSecurity.getScene().getWindow(), "Konfirmasi",
                 "Ubah status pengajuan " + current.getNomorPengajuan() + " menjadi " + status + "?")) return;
         AsyncUtil.runBg(() -> {
-            try { repo.updateStatusCuti(current.getNomorPengajuan(), status); } catch (Exception e) { throw new RuntimeException(e); }
+            try { repo.updateStatusPengajuanIzin(current.getNomorPengajuan(), status); } catch (Exception e) { throw new RuntimeException(e); }
         }, () -> {
             ConfirmDialog.info(lblSecurity.getScene().getWindow(), "Berhasil", "Status pengajuan diperbarui menjadi " + status + ".");
             handleKembali();
@@ -114,15 +114,15 @@ public class DetailCutiDanIzinController {
     @FXML
     private void handleEdit() {
         if (current == null) return;
-        NavigationManager.getInstance().<TambahCutiDanIzinController>navigate("cuti",
-                "/com/mycompany/simasec/views/operasional/TambahCutiDanIzin.fxml",
+        NavigationManager.getInstance().<TambahPengajuanIzinController>navigate("pengajuan-izin",
+                "/com/mycompany/simasec/views/operasional/TambahPengajuanIzin.fxml",
                 "Operasional", "Pengajuan Izin", "Edit Pengajuan", c -> c.isiUntukEdit(current));
     }
 
     @FXML
     private void handleKembali() {
-        NavigationManager.getInstance().navigate("cuti",
-                "/com/mycompany/simasec/views/operasional/CutiDanIzin.fxml",
+        NavigationManager.getInstance().navigate("pengajuan-izin",
+                "/com/mycompany/simasec/views/operasional/PengajuanIzin.fxml",
                 "Operasional", "Pengajuan Izin", null);
     }
 }

@@ -27,7 +27,7 @@ public final class StatusBadge {
                 || lower.equals("hadir") || lower.equals("disetujui") || lower.equals("benefit")) {
             return "badge-success";
         }
-        if (lower.equals("cuti") || lower.equals("terlambat") || lower.equals("diproses")
+        if (lower.equals("terlambat") || lower.equals("diproses")
                 || lower.equals("pending") || lower.contains("segera") || lower.contains("hampir")
                 || lower.equals("siang") || lower.equals("cost")) {
             return "badge-warning";

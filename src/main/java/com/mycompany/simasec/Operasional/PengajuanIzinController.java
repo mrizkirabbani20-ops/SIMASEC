@@ -5,7 +5,7 @@ import com.mycompany.simasec.Components.IconHelper;
 import com.mycompany.simasec.Components.PaginationComponent;
 import com.mycompany.simasec.Components.TableCellHelper;
 import com.mycompany.simasec.Core.NavigationManager;
-import com.mycompany.simasec.Model.CutiIzinModel;
+import com.mycompany.simasec.Model.PengajuanIzinModel;
 import com.mycompany.simasec.Model.Permission;
 import com.mycompany.simasec.Repository.OperasionalRepository;
 import com.mycompany.simasec.Service.AuthorizationService;
@@ -26,21 +26,21 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.StackPane;
 
-public class CutiDanIzinController {
+public class PengajuanIzinController {
 
     @FXML private Button btnTambah, btnReset;
     @FXML private StackPane icoKpiTotal, icoKpiDiproses, icoKpiDisetujui, icoKpiDitolak;
     @FXML private Label lblTotal, lblDiproses, lblDisetujui, lblDitolak, lblDisetujuiPct, lblDitolakPct;
     @FXML private TextField txtSearch;
     @FXML private ComboBox<String> cbJenis, cbStatus;
-    @FXML private TableView<CutiIzinModel> tableView;
-    @FXML private TableColumn<CutiIzinModel, String> colNo, colNama, colJenis, colMulai, colSelesai, colLama, colStatus;
-    @FXML private TableColumn<CutiIzinModel, Void> colAksi;
+    @FXML private TableView<PengajuanIzinModel> tableView;
+    @FXML private TableColumn<PengajuanIzinModel, String> colNo, colNama, colJenis, colMulai, colSelesai, colLama, colStatus;
+    @FXML private TableColumn<PengajuanIzinModel, Void> colAksi;
     @FXML private StackPane paginationHost;
 
     private final OperasionalRepository repo = new OperasionalRepository();
-    private final PaginationComponent<CutiIzinModel> pagination = new PaginationComponent<>();
-    private List<CutiIzinModel> masterList = new ArrayList<>();
+    private final PaginationComponent<PengajuanIzinModel> pagination = new PaginationComponent<>();
+    private List<PengajuanIzinModel> masterList = new ArrayList<>();
 
     @FXML
     private void initialize() {
@@ -72,7 +72,7 @@ public class CutiDanIzinController {
         colMulai.setCellFactory(TableCellHelper.monoCell());
         colSelesai.setCellValueFactory(c -> new SimpleStringProperty(DateUtil.formatShort(c.getValue().getTanggalSelesai())));
         colSelesai.setCellFactory(TableCellHelper.monoCell());
-        colLama.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getLamaCuti() + " Hari"));
+        colLama.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getLamaIzin() + " Hari"));
         colStatus.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDisplayStatus()));
         colStatus.setCellFactory(TableCellHelper.badgeCell());
         colAksi.setCellFactory(TableCellHelper.actionCell(
@@ -91,7 +91,7 @@ public class CutiDanIzinController {
     }
 
     private void loadData() {
-        AsyncUtil.runAsync(repo::findAllCutiIzin, list -> {
+        AsyncUtil.runAsync(repo::findAllPengajuanIzin, list -> {
             masterList = list;
             int total = list.size();
             long diproses = list.stream().filter(c -> "Pending".equalsIgnoreCase(c.getStatusPengajuan())).count();
@@ -113,7 +113,7 @@ public class CutiDanIzinController {
         String jn = cbJenis.getValue();
         String st = cbStatus.getValue();
 
-        List<CutiIzinModel> filtered = masterList.stream().filter(m -> {
+        List<PengajuanIzinModel> filtered = masterList.stream().filter(m -> {
             boolean matchKw = kw.isEmpty()
                     || (m.getNomorPengajuan() != null && m.getNomorPengajuan().toLowerCase().contains(kw))
                     || (m.getNamaSecurity() != null && m.getNamaSecurity().toLowerCase().contains(kw))
@@ -134,28 +134,28 @@ public class CutiDanIzinController {
 
     @FXML
     private void handleTambah() {
-        NavigationManager.getInstance().navigate("cuti",
-                "/com/mycompany/simasec/views/operasional/TambahCutiDanIzin.fxml",
+        NavigationManager.getInstance().navigate("pengajuan-izin",
+                "/com/mycompany/simasec/views/operasional/TambahPengajuanIzin.fxml",
                 "Operasional", "Pengajuan Izin", "Ajukan Izin", null);
     }
 
-    private void bukaDetail(CutiIzinModel m) {
-        NavigationManager.getInstance().<DetailCutiDanIzinController>navigate("cuti",
-                "/com/mycompany/simasec/views/operasional/DetailCutiDanIzin.fxml",
+    private void bukaDetail(PengajuanIzinModel m) {
+        NavigationManager.getInstance().<DetailPengajuanIzinController>navigate("pengajuan-izin",
+                "/com/mycompany/simasec/views/operasional/DetailPengajuanIzin.fxml",
                 "Operasional", "Pengajuan Izin", "Detail Pengajuan", c -> c.isiDetail(m));
     }
 
-    private void bukaEdit(CutiIzinModel m) {
-        NavigationManager.getInstance().<TambahCutiDanIzinController>navigate("cuti",
-                "/com/mycompany/simasec/views/operasional/TambahCutiDanIzin.fxml",
+    private void bukaEdit(PengajuanIzinModel m) {
+        NavigationManager.getInstance().<TambahPengajuanIzinController>navigate("pengajuan-izin",
+                "/com/mycompany/simasec/views/operasional/TambahPengajuanIzin.fxml",
                 "Operasional", "Pengajuan Izin", "Edit Pengajuan", c -> c.isiUntukEdit(m));
     }
 
-    private void hapusData(CutiIzinModel m) {
+    private void hapusData(PengajuanIzinModel m) {
         if (!ConfirmDialog.confirm(tableView.getScene().getWindow(), "Hapus Pengajuan",
                 "Yakin ingin menghapus pengajuan " + m.getNomorPengajuan() + "?")) return;
         AsyncUtil.runBg(() -> {
-            try { repo.deleteCutiIzin(m.getNomorPengajuan()); } catch (Exception e) { throw new RuntimeException(e); }
+            try { repo.deletePengajuanIzin(m.getNomorPengajuan()); } catch (Exception e) { throw new RuntimeException(e); }
         }, this::loadData, err -> ConfirmDialog.error(tableView.getScene().getWindow(), "Gagal Menghapus", err.getMessage()));
     }
 }

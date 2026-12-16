@@ -22,7 +22,7 @@ import javafx.scene.layout.StackPane;
 public class LaporanController {
 
     @FXML private ComboBox<PeriodeItem> cbPeriode;
-    @FXML private Label lblTotalSecurity, lblKehadiran, lblCuti, lblKontrak, lblPeriodeSub;
+    @FXML private Label lblTotalSecurity, lblKehadiran, lblIzin, lblKontrak, lblPeriodeSub;
     @FXML private StackPane icoSec, icoAbs, icoPnp, icoJdw, icoCut, icoDok, icoKinerja;
 
     @FXML
@@ -92,7 +92,7 @@ public class LaporanController {
         }, counts -> {
             lblTotalSecurity.setText(String.valueOf(counts[0]));
             lblKehadiran.setText(counts[1] + "%");
-            lblCuti.setText(String.valueOf(counts[2]));
+            lblIzin.setText(String.valueOf(counts[2]));
             lblKontrak.setText(String.valueOf(counts[3]));
         }, err -> {
         });
@@ -114,8 +114,8 @@ public class LaporanController {
         NavigationManager.getInstance().navigate("laporan", "/com/mycompany/simasec/views/laporan/LaporanJadwal.fxml",
                 "Laporan", "Pusat Laporan", "Laporan Jadwal", null);
     }
-    @FXML private void bukaLaporanCuti() {
-        NavigationManager.getInstance().navigate("laporan", "/com/mycompany/simasec/views/laporan/LaporanCutiDanIzin.fxml",
+    @FXML private void bukaLaporanPengajuanIzin() {
+        NavigationManager.getInstance().navigate("laporan", "/com/mycompany/simasec/views/laporan/LaporanPengajuanIzin.fxml",
                 "Laporan", "Pusat Laporan", "Laporan Pengajuan Izin", null);
     }
     @FXML private void bukaLaporanDokumen() {

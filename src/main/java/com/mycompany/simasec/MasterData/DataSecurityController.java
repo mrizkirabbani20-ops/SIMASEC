@@ -32,8 +32,8 @@ import javafx.scene.layout.VBox;
 public class DataSecurityController {
 
     @FXML private Button btnTambah;
-    @FXML private StackPane icoKpiTotal, icoKpiAktif, icoKpiCuti, icoKpiNon;
-    @FXML private Label lblTotal, lblAktif, lblCuti, lblNonAktif, lblPctAktif, lblPctCuti, lblPctNon;
+    @FXML private StackPane icoKpiTotal, icoKpiAktif, icoKpiIzin, icoKpiNon;
+    @FXML private Label lblTotal, lblAktif, lblIzin, lblNonAktif, lblPctAktif, lblPctIzin, lblPctNon;
     @FXML private TextField txtSearch;
     @FXML private ComboBox<String> cbStatus, cbJabatan;
     @FXML private TableView<SecurityModel> tableView;
@@ -54,7 +54,7 @@ public class DataSecurityController {
 
         icoKpiTotal.getChildren().setAll(IconHelper.icon(IconHelper.GROUP, 18, "#001B3D"));
         icoKpiAktif.getChildren().setAll(IconHelper.icon(IconHelper.VERIFIED, 18, "#00210F"));
-        icoKpiCuti.getChildren().setAll(IconHelper.icon(IconHelper.EVENT_BUSY, 18, "#321200"));
+        icoKpiIzin.getChildren().setAll(IconHelper.icon(IconHelper.EVENT_BUSY, 18, "#321200"));
         icoKpiNon.getChildren().setAll(IconHelper.icon(IconHelper.WARNING, 18, "#410000"));
 
         cbStatus.setItems(FXCollections.observableArrayList("Semua Status", "Aktif", "Izin", "Non-Aktif"));
@@ -190,16 +190,16 @@ public class DataSecurityController {
         int total = masterList.size();
         double div = Math.max(1.0, total);
         long aktif = masterList.stream().filter(s -> "Aktif".equalsIgnoreCase(s.getStatus())).count();
-        long cuti = masterList.stream().filter(s -> "Izin".equalsIgnoreCase(s.getStatus())).count();
-        long non = total - aktif - cuti;
+        long izin = masterList.stream().filter(s -> "Izin".equalsIgnoreCase(s.getStatus())).count();
+        long non = total - aktif - izin;
 
         lblTotal.setText(String.valueOf(total));
         lblAktif.setText(String.valueOf(aktif));
-        lblCuti.setText(String.valueOf(cuti));
+        lblIzin.setText(String.valueOf(izin));
         lblNonAktif.setText(String.valueOf(non));
 
         lblPctAktif.setText(String.format("%.0f%% dari total", aktif * 100.0 / div));
-        lblPctCuti.setText(String.format("%.0f%% dari total", cuti * 100.0 / div));
+        lblPctIzin.setText(String.format("%.0f%% dari total", izin * 100.0 / div));
         lblPctNon.setText(String.format("%.0f%% dari total", non * 100.0 / div));
     }
 

@@ -31,7 +31,7 @@ public class AppShellController {
     @FXML private Button grpMaster, grpClient, grpOperasional, grpDokumen;
     @FXML private VBox subMaster, subClient, subOperasional, subDokumen;
     @FXML private Button navDashboard, navSecurity, navClient, navLokasi, navJabatan, navShift, navKriteria;
-    @FXML private Button navPenempatan, navJadwal, navAbsensi, navCuti;
+    @FXML private Button navPenempatan, navJadwal, navAbsensi, navPengajuanIzin;
     @FXML private Button navSertifikasi, navKontrak, navLaporan, navPengaturan, btnLogout;
 
     @FXML private Button btnToggleSidebar;
@@ -74,7 +74,7 @@ public class AppShellController {
         registerNav("penempatan", "operasional", navPenempatan, IconHelper.ASSIGNMENT);
         registerNav("jadwal", "operasional", navJadwal, IconHelper.CALENDAR);
         registerNav("absensi", "operasional", navAbsensi, IconHelper.FACT_CHECK);
-        registerNav("cuti", "operasional", navCuti, IconHelper.EVENT_BUSY);
+        registerNav("pengajuan-izin", "operasional", navPengajuanIzin, IconHelper.EVENT_BUSY);
 
         registerNav("sertifikasi", "dokumen", navSertifikasi, IconHelper.AWARD);
         registerNav("kontrak", "dokumen", navKontrak, IconHelper.DESCRIPTION);
@@ -267,8 +267,8 @@ public class AppShellController {
     @FXML private void onNavAbsensi() {
         NavigationManager.getInstance().navigate("absensi", "/com/mycompany/simasec/views/operasional/Absensi.fxml", "Operasional", "Absensi Harian", null);
     }
-    @FXML private void onNavCuti() {
-        NavigationManager.getInstance().navigate("cuti", "/com/mycompany/simasec/views/operasional/CutiDanIzin.fxml", "Operasional", "Pengajuan Izin", null);
+    @FXML private void onNavPengajuanIzin() {
+        NavigationManager.getInstance().navigate("pengajuan-izin", "/com/mycompany/simasec/views/operasional/PengajuanIzin.fxml", "Operasional", "Pengajuan Izin", null);
     }
     @FXML private void onNavSertifikasi() {
         NavigationManager.getInstance().navigate("sertifikasi", "/com/mycompany/simasec/views/dokumen/Sertifikasi.fxml", "Dokumen", "Sertifikasi", null);

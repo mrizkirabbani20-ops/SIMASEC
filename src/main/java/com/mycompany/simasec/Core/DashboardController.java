@@ -57,8 +57,8 @@ public class DashboardController {
     @FXML private ComboBox<String> cbBulanRekap;
     @FXML private VBox boxRekapBars, boxJadwalHariIni;
 
-    @FXML private Label lblStAktif, lblStCuti, lblStNonaktif, lblStBertugas, lblStTotal;
-    @FXML private Label lblBadgeTindakan, lblWarnKontrak, lblWarnSertifikat, lblWarnCuti, lblTotalJadwal;
+    @FXML private Label lblStAktif, lblStIzin, lblStNonaktif, lblStBertugas, lblStTotal;
+    @FXML private Label lblBadgeTindakan, lblWarnKontrak, lblWarnSertifikat, lblWarnIzin, lblTotalJadwal;
 
     @FXML private TableView<DashboardSummary.AktivitasRow> tblAktivitas;
     @FXML private TableColumn<DashboardSummary.AktivitasRow, String> colAktKet, colAktModul, colAktWaktu;
@@ -606,16 +606,16 @@ public class DashboardController {
         renderRekapBars(s, totalAbs);
 
         lblStAktif.setText(String.valueOf(s.getSecurityAktif()));
-        lblStCuti.setText(String.valueOf(s.getSecurityCuti()));
+        lblStIzin.setText(String.valueOf(s.getSecurityIzin()));
         lblStNonaktif.setText(String.valueOf(s.getSecurityNonAktif()));
         lblStBertugas.setText(String.valueOf(s.getSecurityBertugas()));
         lblStTotal.setText(String.valueOf(s.getTotalSecurity()));
 
-        int tindakan = s.getKontrakSegeraBerakhir() + s.getSertifikasiSegeraExpired() + s.getCutiPending();
+        int tindakan = s.getKontrakSegeraBerakhir() + s.getSertifikasiSegeraExpired() + s.getIzinPending();
         lblBadgeTindakan.setText(tindakan + " Perlu Tindakan");
         lblWarnKontrak.setText(s.getKontrakSegeraBerakhir() + " Kontrak Segera Berakhir");
         lblWarnSertifikat.setText(s.getSertifikasiSegeraExpired() + " Sertifikat Segera Berakhir");
-        lblWarnCuti.setText(s.getCutiPending() + " Pengajuan Izin Diproses");
+        lblWarnIzin.setText(s.getIzinPending() + " Pengajuan Izin Diproses");
 
         boxJadwalHariIni.getChildren().clear();
         int totalJadwal = 0;
@@ -719,8 +719,8 @@ public class DashboardController {
     }
 
     @FXML
-    private void onTinjauCuti() {
-        NavigationManager.getInstance().navigate("cuti",
-                "/com/mycompany/simasec/views/operasional/CutiDanIzin.fxml", "Operasional", "Pengajuan Izin", null);
+    private void onTinjauPengajuanIzin() {
+        NavigationManager.getInstance().navigate("pengajuan-izin",
+                "/com/mycompany/simasec/views/operasional/PengajuanIzin.fxml", "Operasional", "Pengajuan Izin", null);
     }
 }

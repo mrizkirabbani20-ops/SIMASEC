@@ -370,8 +370,8 @@ public class OperasionalRepository {
 
     // ======================== PENGAJUAN IZIN ========================
 
-    public List<CutiIzinModel> findAllCutiIzin() throws SQLException {
-        List<CutiIzinModel> list = new ArrayList<>();
+    public List<PengajuanIzinModel> findAllPengajuanIzin() throws SQLException {
+        List<PengajuanIzinModel> list = new ArrayList<>();
         String sql = "SELECT c.*, s.nama_lengkap, j.nama_jabatan, "
                 + "(SELECT l.nama_lokasi FROM penempatan p JOIN lokasi l ON l.kode_lokasi = p.kode_lokasi "
                 + " WHERE p.nik = c.nik AND p.status = 'Aktif' ORDER BY p.tanggal_mulai DESC LIMIT 1) AS nama_lokasi "
@@ -380,11 +380,11 @@ public class OperasionalRepository {
                 + "LEFT JOIN jabatan j ON j.kode_jabatan = s.kode_jabatan "
                 + "ORDER BY c.tanggal_mulai DESC, c.nomor_pengajuan DESC";
         try (Connection conn = DatabaseConnection.getConnection()) {
-            syncSecurityCutiStatuses(conn);
+            syncSecurityIzinStatuses(conn);
             try (PreparedStatement ps = conn.prepareStatement(sql);
                  ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    CutiIzinModel m = new CutiIzinModel();
+                    PengajuanIzinModel m = new PengajuanIzinModel();
                     m.setNomorPengajuan(rs.getString("nomor_pengajuan"));
                     m.setNik(rs.getString("nik"));
                     m.setNamaSecurity(rs.getString("nama_lengkap"));
@@ -395,7 +395,7 @@ public class OperasionalRepository {
                     Date ts = rs.getDate("tanggal_selesai");
                     m.setTanggalMulai(tm != null ? tm.toLocalDate() : null);
                     m.setTanggalSelesai(ts != null ? ts.toLocalDate() : null);
-                    m.setLamaCuti(rs.getInt("lama_izin"));
+                    m.setLamaIzin(rs.getInt("lama_izin"));
                     m.setAlasan(rs.getString("alasan"));
                     m.setFilePengajuan(rs.getString("file_pengajuan"));
                     m.setStatusPengajuan(rs.getString("status_pengajuan"));
@@ -406,7 +406,7 @@ public class OperasionalRepository {
         return list;
     }
 
-    public String generateNextNomorCuti(int year) throws SQLException {
+    public String generateNextNomorPengajuanIzin(int year) throws SQLException {
         String prefix = "PI-" + year + "-";
         String sql = "SELECT nomor_pengajuan FROM pengajuan_izin WHERE nomor_pengajuan LIKE ? ORDER BY nomor_pengajuan DESC LIMIT 1";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -427,7 +427,7 @@ public class OperasionalRepository {
         }
     }
 
-    public boolean hasOverlappingCuti(String nik, LocalDate start, LocalDate end, String excludeNomor) throws SQLException {
+    public boolean hasOverlappingPengajuanIzin(String nik, LocalDate start, LocalDate end, String excludeNomor) throws SQLException {
         String sql = "SELECT 1 FROM pengajuan_izin WHERE nik = ? AND status_pengajuan <> 'Ditolak' "
                 + "AND nomor_pengajuan <> ? AND tanggal_mulai <= ? AND tanggal_selesai >= ? LIMIT 1";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -442,7 +442,7 @@ public class OperasionalRepository {
         }
     }
 
-    public void saveCutiIzin(CutiIzinModel m, boolean isUpdate) throws SQLException {
+    public void savePengajuanIzin(PengajuanIzinModel m, boolean isUpdate) throws SQLException {
         AuthorizationService.requirePermission(isUpdate ? Permission.LEAVE_UPDATE : Permission.LEAVE_CREATE);
         String sql = isUpdate
                 ? "UPDATE pengajuan_izin SET nik=?, jenis_pengajuan=?, tanggal_mulai=?, tanggal_selesai=?, lama_izin=?, alasan=?, file_pengajuan=?, status_pengajuan=? WHERE nomor_pengajuan=?"
@@ -454,7 +454,7 @@ public class OperasionalRepository {
                 ps.setString(2, m.getJenisPengajuan());
                 ps.setDate(3, Date.valueOf(m.getTanggalMulai()));
                 ps.setDate(4, Date.valueOf(m.getTanggalSelesai()));
-                ps.setInt(5, m.getLamaCuti());
+                ps.setInt(5, m.getLamaIzin());
                 ps.setString(6, m.getAlasan());
                 ps.setString(7, m.getFilePengajuan());
                 ps.setString(8, m.getStatusPengajuan());
@@ -465,28 +465,28 @@ public class OperasionalRepository {
                 ps.setString(3, m.getJenisPengajuan());
                 ps.setDate(4, Date.valueOf(m.getTanggalMulai()));
                 ps.setDate(5, Date.valueOf(m.getTanggalSelesai()));
-                ps.setInt(6, m.getLamaCuti());
+                ps.setInt(6, m.getLamaIzin());
                 ps.setString(7, m.getAlasan());
                 ps.setString(8, m.getFilePengajuan());
                 ps.setString(9, m.getStatusPengajuan());
             }
             ps.executeUpdate();
-            syncSecurityCutiStatuses(conn);
+            syncSecurityIzinStatuses(conn);
         }
     }
 
-    public void updateStatusCuti(String nomorPengajuan, String newStatus) throws SQLException {
+    public void updateStatusPengajuanIzin(String nomorPengajuan, String newStatus) throws SQLException {
         AuthorizationService.requirePermission(Permission.LEAVE_APPROVE);
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement("UPDATE pengajuan_izin SET status_pengajuan = ? WHERE nomor_pengajuan = ?")) {
             ps.setString(1, newStatus);
             ps.setString(2, nomorPengajuan);
             ps.executeUpdate();
-            syncSecurityCutiStatuses(conn);
+            syncSecurityIzinStatuses(conn);
         }
     }
 
-    public void deleteCutiIzin(String nomorPengajuan) throws SQLException {
+    public void deletePengajuanIzin(String nomorPengajuan) throws SQLException {
         AuthorizationService.requirePermission(Permission.LEAVE_DELETE);
         try (Connection conn = DatabaseConnection.getConnection()) {
             String nik = null;
@@ -504,7 +504,7 @@ public class OperasionalRepository {
                 ps.setString(1, nomorPengajuan);
                 ps.executeUpdate();
             }
-            syncSecurityCutiStatuses(conn);
+            syncSecurityIzinStatuses(conn);
             if (nik != null && "Disetujui".equalsIgnoreCase(prevStatus)) {
                 String revertSql = "UPDATE security s SET s.status = 'Aktif' "
                         + "WHERE s.nik = ? AND s.status = 'Izin' "
@@ -522,8 +522,8 @@ public class OperasionalRepository {
      * Sinkronisasi otomatis status security ('Aktif' &lt;-&gt; 'Izin') berdasarkan
      * pengajuan izin berstatus 'Disetujui' yang sedang berjalan hari ini.
      */
-    public static void syncSecurityCutiStatuses(Connection conn) throws SQLException {
-        String toCutiSql = "UPDATE security s "
+    public static void syncSecurityIzinStatuses(Connection conn) throws SQLException {
+        String toIzinSql = "UPDATE security s "
                 + "SET s.status = 'Izin' "
                 + "WHERE s.status = 'Aktif' "
                 + "AND EXISTS ("
@@ -532,7 +532,7 @@ public class OperasionalRepository {
                 + "      AND c.status_pengajuan = 'Disetujui' "
                 + "      AND CURDATE() BETWEEN c.tanggal_mulai AND c.tanggal_selesai"
                 + ")";
-        try (PreparedStatement ps = conn.prepareStatement(toCutiSql)) {
+        try (PreparedStatement ps = conn.prepareStatement(toIzinSql)) {
             ps.executeUpdate();
         }
 

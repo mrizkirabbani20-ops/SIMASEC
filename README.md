@@ -19,7 +19,7 @@ SIMASEC streamlines day-to-day security operations for security service provider
   - Personnel Placement (*Penempatan*) and **SAW-based Placement Recommendations** (*Rekomendasi Penempatan*)
   - Shift Scheduling (*Jadwal*)
   - Attendance Tracking (*Absensi*)
-  - Leave & Permission Requests (*Cuti dan Izin*) with supporting document uploads
+  - Leave & Permission Requests (*Pengajuan Izin*) with supporting document uploads
 - **📄 Document Management**: Tracking for Employment Contracts (*Kontrak*) and Security Certifications (*Sertifikasi*) with configurable expiration alerts (60 days for contracts, 90 days for certifications).
 - **📑 Reporting Hub**: 7 report modules (Security Data, Placement, Schedule, Attendance, Leave & Permissions, Documents, and Performance) supporting **JasperReports** (`.jrxml`), direct printing, and CSV export.
 - **🛠️ System Settings**: Configurable application and operational settings (*Pengaturan Sistem*).
@@ -233,7 +233,7 @@ flowchart LR
 2. **Master Data Setup**: Admin configures Clients, Work Locations, Positions (*Jabatan*), Shifts, and Security Personnel (*Data Security*).
 3. **SPK Criteria & Competency Assessment**: Super Admin defines SPK criteria weights/scales (*Kriteria SPK*), and personnel are scored via *Penilaian Kompetensi*.
 4. **SAW Placement Recommendation & Placement**: `SpkService` calculates **Simple Additive Weighting (SAW)** scores against location area standards (*Rekomendasi Penempatan*) to assist creating official Placements (*Penempatan*).
-5. **Scheduling, Attendance & Leave**: Personnel are assigned to shift schedules (*Jadwal*); daily attendance (*Absensi*) and leave/permission requests (*Cuti dan Izin*) are recorded by Operators/Admins and approved by Admin Operasional/Super Admin.
+5. **Scheduling, Attendance & Leave**: Personnel are assigned to shift schedules (*Jadwal*); daily attendance (*Absensi*) and leave/permission requests (*Pengajuan Izin*) are recorded by Operators/Admins and approved by Admin Operasional/Super Admin.
 6. **Document Monitoring**: Contracts (*Kontrak*) and Certifications (*Sertifikasi*) are tracked with automatic expiration alerts (60 days for contracts, 90 days for certifications).
 7. **Reporting & Audit**: Authorized users generate, print, or export CSV reports across all 7 report modules in *Pusat Laporan*.
 

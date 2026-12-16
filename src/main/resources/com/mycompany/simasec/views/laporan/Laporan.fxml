@@ -87,7 +87,7 @@
                 </HBox>
             </VBox>
 
-            <VBox onMouseClicked="#bukaLaporanCuti" spacing="12.0" styleClass="report-hub-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <VBox onMouseClicked="#bukaLaporanPengajuanIzin" spacing="12.0" styleClass="report-hub-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
                 <HBox alignment="TOP_LEFT" spacing="12.0">
                     <StackPane fx:id="icoCut" alignment="CENTER" styleClass="kpi-icon-box, kpi-icon-warning" style="-fx-min-width: 44px; -fx-min-height: 44px; -fx-max-width: 44px; -fx-max-height: 44px;" />
                     <VBox spacing="3.0" HBox.hgrow="ALWAYS">
@@ -97,7 +97,7 @@
                 </HBox>
                 <Region VBox.vgrow="ALWAYS" />
                 <HBox alignment="CENTER_RIGHT">
-                    <Button onAction="#bukaLaporanCuti" styleClass="btn-link" text="Buka Laporan &#x2192;" />
+                    <Button onAction="#bukaLaporanPengajuanIzin" styleClass="btn-link" text="Buka Laporan &#x2192;" />
                 </HBox>
             </VBox>
 
@@ -144,7 +144,7 @@
                 </VBox>
                 <VBox spacing="4.0" styleClass="panel-low" GridPane.columnIndex="2">
                     <Label styleClass="dl-label" text="Pengajuan Izin" />
-                    <Label fx:id="lblCuti" styleClass="kpi-value" text="0" />
+                    <Label fx:id="lblIzin" styleClass="kpi-value" text="0" />
                 </VBox>
                 <VBox spacing="4.0" styleClass="panel-low" GridPane.columnIndex="3">
                     <Label styleClass="dl-label" text="Kontrak Aktif" />

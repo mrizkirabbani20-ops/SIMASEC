@@ -67,12 +67,12 @@
                 <HBox alignment="CENTER_LEFT">
                     <Label styleClass="kpi-label" text="Sedang Izin" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <StackPane fx:id="icoKpiCuti" styleClass="kpi-icon-box, kpi-icon-warning" />
+                    <StackPane fx:id="icoKpiIzin" styleClass="kpi-icon-box, kpi-icon-warning" />
                 </HBox>
                 <HBox alignment="BASELINE_LEFT">
-                    <Label fx:id="lblCuti" styleClass="kpi-value" text="0" />
+                    <Label fx:id="lblIzin" styleClass="kpi-value" text="0" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label fx:id="lblPctCuti" styleClass="kpi-trend-warning" text="0% dari total" />
+                    <Label fx:id="lblPctIzin" styleClass="kpi-trend-warning" text="0% dari total" />
                 </HBox>
             </VBox>
 

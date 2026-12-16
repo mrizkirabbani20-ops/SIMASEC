@@ -50,7 +50,7 @@
                     <Button fx:id="navPenempatan" maxWidth="Infinity" onAction="#onNavPenempatan" styleClass="nav-sub-item" text="Penempatan" />
                     <Button fx:id="navJadwal" maxWidth="Infinity" onAction="#onNavJadwal" styleClass="nav-sub-item" text="Jadwal" />
                     <Button fx:id="navAbsensi" maxWidth="Infinity" onAction="#onNavAbsensi" styleClass="nav-sub-item" text="Absensi" />
-                    <Button fx:id="navCuti" maxWidth="Infinity" onAction="#onNavCuti" styleClass="nav-sub-item" text="Pengajuan Izin" />
+                    <Button fx:id="navPengajuanIzin" maxWidth="Infinity" onAction="#onNavPengajuanIzin" styleClass="nav-sub-item" text="Pengajuan Izin" />
                 </VBox>
 
                 <!-- Dropdown: Dokumen -->

@@ -133,7 +133,7 @@
                         <Region styleClass="dot-indicator, dot-warning" />
                         <Label text="Izin" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Label fx:id="lblStCuti" styleClass="field-label" text="0" />
+                        <Label fx:id="lblStIzin" styleClass="field-label" text="0" />
                     </HBox>
                     <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="list-row-divider">
                         <Region styleClass="dot-indicator, dot-error" />
@@ -188,9 +188,9 @@
                     </HBox>
                     <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="list-row-last">
                         <Region styleClass="dot-indicator, dot-info" />
-                        <Label fx:id="lblWarnCuti" text="0 Pengajuan Izin Diproses" />
+                        <Label fx:id="lblWarnIzin" text="0 Pengajuan Izin Diproses" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button onAction="#onTinjauCuti" styleClass="btn-link" text="Tinjau Pengajuan" />
+                        <Button onAction="#onTinjauPengajuanIzin" styleClass="btn-link" text="Tinjau Pengajuan" />
                     </HBox>
                 </VBox>
             </VBox>

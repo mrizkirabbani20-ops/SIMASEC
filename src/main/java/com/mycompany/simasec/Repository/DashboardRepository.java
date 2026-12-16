@@ -33,7 +33,7 @@ public class DashboardRepository {
                     if ("Aktif".equalsIgnoreCase(st)) {
                         summary.setSecurityAktif(c);
                     } else if ("Izin".equalsIgnoreCase(st)) {
-                        summary.setSecurityCuti(c);
+                        summary.setSecurityIzin(c);
                     } else {
                         summary.setSecurityNonAktif(summary.getSecurityNonAktif() + c);
                     }
@@ -116,7 +116,7 @@ public class DashboardRepository {
 
             try (PreparedStatement ps = conn.prepareStatement("SELECT COUNT(*) FROM pengajuan_izin WHERE status_pengajuan = 'Pending'");
                  ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) summary.setCutiPending(rs.getInt(1));
+                if (rs.next()) summary.setIzinPending(rs.getInt(1));
             }
 
             // 6. Jadwal hari ini per shift

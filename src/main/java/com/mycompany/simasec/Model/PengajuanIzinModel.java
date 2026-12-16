@@ -2,7 +2,7 @@ package com.mycompany.simasec.Model;
 
 import java.time.LocalDate;
 
-public class CutiIzinModel {
+public class PengajuanIzinModel {
     private String nomorPengajuan;
     private String nik;
     private String namaSecurity;
@@ -11,12 +11,12 @@ public class CutiIzinModel {
     private String jenisPengajuan;
     private LocalDate tanggalMulai;
     private LocalDate tanggalSelesai;
-    private int lamaCuti;
+    private int lamaIzin;
     private String alasan;
     private String filePengajuan;
     private String statusPengajuan; // Pending (displayed as Diproses), Disetujui, Ditolak
 
-    public CutiIzinModel() {
+    public PengajuanIzinModel() {
     }
 
     public String getNomorPengajuan() { return nomorPengajuan; }
@@ -43,8 +43,8 @@ public class CutiIzinModel {
     public LocalDate getTanggalSelesai() { return tanggalSelesai; }
     public void setTanggalSelesai(LocalDate tanggalSelesai) { this.tanggalSelesai = tanggalSelesai; }
 
-    public int getLamaCuti() { return lamaCuti; }
-    public void setLamaCuti(int lamaCuti) { this.lamaCuti = lamaCuti; }
+    public int getLamaIzin() { return lamaIzin; }
+    public void setLamaIzin(int lamaIzin) { this.lamaIzin = lamaIzin; }
 
     public String getAlasan() { return alasan; }
     public void setAlasan(String alasan) { this.alasan = alasan; }

@@ -12,7 +12,7 @@ public class DashboardSummary {
     private int securityAktif;
     private int securityBertugas;
     private int securityBebasTugas;
-    private int securityCuti;
+    private int securityIzin;
     private int securityNonAktif;
 
     private int totalClientAktif;
@@ -31,7 +31,7 @@ public class DashboardSummary {
 
     private int kontrakSegeraBerakhir;
     private int sertifikasiSegeraExpired;
-    private int cutiPending;
+    private int izinPending;
 
     private final List<ShiftJadwalCount> jadwalHariIni = new ArrayList<>();
     private final List<AktivitasRow> aktivitasTerbaru = new ArrayList<>();
@@ -48,8 +48,8 @@ public class DashboardSummary {
     public int getSecurityBebasTugas() { return securityBebasTugas; }
     public void setSecurityBebasTugas(int securityBebasTugas) { this.securityBebasTugas = securityBebasTugas; }
 
-    public int getSecurityCuti() { return securityCuti; }
-    public void setSecurityCuti(int securityCuti) { this.securityCuti = securityCuti; }
+    public int getSecurityIzin() { return securityIzin; }
+    public void setSecurityIzin(int securityIzin) { this.securityIzin = securityIzin; }
 
     public int getSecurityNonAktif() { return securityNonAktif; }
     public void setSecurityNonAktif(int securityNonAktif) { this.securityNonAktif = securityNonAktif; }
@@ -101,8 +101,8 @@ public class DashboardSummary {
     public int getSertifikasiSegeraExpired() { return sertifikasiSegeraExpired; }
     public void setSertifikasiSegeraExpired(int sertifikasiSegeraExpired) { this.sertifikasiSegeraExpired = sertifikasiSegeraExpired; }
 
-    public int getCutiPending() { return cutiPending; }
-    public void setCutiPending(int cutiPending) { this.cutiPending = cutiPending; }
+    public int getIzinPending() { return izinPending; }
+    public void setIzinPending(int izinPending) { this.izinPending = izinPending; }
 
     public List<ShiftJadwalCount> getJadwalHariIni() { return jadwalHariIni; }
     public List<AktivitasRow> getAktivitasTerbaru() { return aktivitasTerbaru; }
