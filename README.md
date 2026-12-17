@@ -12,7 +12,7 @@ SIMASEC streamlines day-to-day security operations for security service provider
 
 ## ✨ Features
 
-- **🔐 Authentication & Session Management**: Secure login with SHA-256 + salt password hashing (`PasswordUtil`), remember-username preference, role-based session handling (`SessionManager`), and audit logging.
+- **🔐 Authentication & Session Management**: Secure login with PBKDF2 password hashing (`PasswordUtil`), configurable login attempt lockout, **Password Reset Request & Recovery Key** flow, remember-username preference, role-based session handling (`SessionManager`), and audit logging.
 - **📊 Operational Dashboard**: Real-time overview with KPI cards, daily attendance progress, personnel status summary, expiring contract/certification & leave alerts, today's shift schedule, and recent activity logs.
 - **🗂️ Master Data Management**: Full CRUD and detail views for Security Personnel, Clients, Work Locations, Positions (*Jabatan*), Shifts, SPK Criteria, and Competency Assessments.
 - **⚙️ Operational Management**:
@@ -117,7 +117,7 @@ mvn clean javafx:run
 ```text
 SIMASEC/
 ├── database/
-│   ├── simasec.sql                  # Full database schema & seed SQL dump
+│   ├── simasec.sql                  # Clean database schema & essential seed dump (users & system_settings)
 │   └── migrations/                  # SQL migration scripts (01–05)
 ├── foto_profil/                     # Security personnel profile photos
 ├── logo_perusahaan/                 # Company logo assets
@@ -172,7 +172,7 @@ You can override these defaults using environment variables or Java system prope
 | Password | `SIMASEC_DB_PASSWORD` | `simasec.db.password` |
 
 ### Database Import & Migrations
-1. Create a MySQL database named `simasec` and import `database/simasec.sql` via MySQL CLI or phpMyAdmin:
+1. Create a MySQL database named `simasec` and import `database/simasec.sql` via MySQL CLI or phpMyAdmin (contains all 19 table structures plus essential `users` and `system_settings` data, with operational tables emptied for a clean start):
    ```bash
    mysql -u root -p simasec < database/simasec.sql
    ```
@@ -211,11 +211,11 @@ The seed data in `database/simasec.sql` includes the following accounts. `AuthRe
 
 | Role | Full Name | Corporate Email | Username Alias | Password | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `SUPERADMIN` | Rahmat Hidayat | `superadmin@simasec.id` | `superadmin` | *PBKDF2-hashed in `simasec.sql` (replace with your password)* | `ACTIVE` |
+| `SUPERADMIN` | Super Admin Default | `superadmin@simasec.id` | `superadmin` | *PBKDF2-hashed in `simasec.sql` (replace with your password)* | `ACTIVE` |
 | `ADMIN_OPERASIONAL` | Admin Operasional | `operasional@simasec.id` | `admin` | *PBKDF2-hashed in `simasec.sql` (replace with your password)* | `ACTIVE` |
 | `OPERATOR` | Bagus Pratama | `operator@simasec.id` | `petugas` | *PBKDF2-hashed in `simasec.sql` (replace with your password)* | `ACTIVE` |
 
-> **Note:** Passwords are stored using PBKDF2 (`pbkdf2$65536$...`) in the `users` table. Super Admin can create, update, deactivate, or reset user accounts from the **Dashboard** user management panel.
+> **Note:** Passwords are stored using PBKDF2 (`pbkdf2$65536$...`) in the `users` table. Super Admin can create, update, deactivate, or reset user accounts—as well as approve user password reset requests—from the **Dashboard** user management panel. A **Recovery Key** mechanism is also available for Super Admin password recovery from the Login screen.
 
 ---
 
