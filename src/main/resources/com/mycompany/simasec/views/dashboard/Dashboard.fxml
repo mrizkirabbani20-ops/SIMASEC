@@ -243,6 +243,7 @@
                     <Label styleClass="section-subtitle" text="Kelola akun pengguna, peran akses, dan status aktif sistem SIMASEC." />
                 </VBox>
                 <TextField fx:id="txtSearchUser" prefWidth="200.0" promptText="Cari nama atau email..." />
+                <Button fx:id="btnResetRequests" onAction="#onOpenResetRequests" styleClass="btn-secondary" text="Permintaan Reset (0)" />
                 <Button fx:id="btnAuditLog" onAction="#onOpenAuditLog" styleClass="btn-secondary" text="Riwayat Audit Log" />
                 <Button fx:id="btnTambahUser" onAction="#onOpenTambahUser" styleClass="btn-primary" text="Tambah User" />
             </HBox>

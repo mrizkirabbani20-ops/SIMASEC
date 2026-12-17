@@ -7,6 +7,7 @@ import com.mycompany.simasec.Components.StatusBadge;
 import com.mycompany.simasec.Components.TableCellHelper;
 import com.mycompany.simasec.Model.AuditLogModel;
 import com.mycompany.simasec.Model.DashboardSummary;
+import com.mycompany.simasec.Model.PasswordResetRequestModel;
 import com.mycompany.simasec.Model.Permission;
 import com.mycompany.simasec.Model.RoleCode;
 import com.mycompany.simasec.Model.UserModel;
@@ -29,6 +30,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -67,7 +69,7 @@ public class DashboardController {
     @FXML private VBox cardUserManagement;
     @FXML private StackPane icoUserMgmt, userPaginationHost, userModalOverlay, icoModalUser, icoModalInfo;
     @FXML private TextField txtSearchUser, txtUserFullName, txtUserEmail, txtSearchAudit;
-    @FXML private Button btnAuditLog, btnTambahUser, btnBatalUser, btnSimpanUser, btnCloseModal, btnRefreshAudit;
+    @FXML private Button btnAuditLog, btnResetRequests, btnTambahUser, btnBatalUser, btnSimpanUser, btnCloseModal, btnRefreshAudit;
     @FXML private TableView<UserModel> tblUsers;
     @FXML private TableColumn<UserModel, String> colUserPengguna, colUserRole, colUserAkses, colUserStatus;
     @FXML private TableColumn<UserModel, Void> colUserAksi;
@@ -151,6 +153,9 @@ public class DashboardController {
         boolean canCreate = AuthorizationService.hasPermission(Permission.USER_CREATE);
         btnTambahUser.setVisible(canCreate);
         btnTambahUser.setManaged(canCreate);
+        boolean canUpdate = AuthorizationService.hasPermission(Permission.USER_UPDATE);
+        btnResetRequests.setVisible(canUpdate);
+        btnResetRequests.setManaged(canUpdate);
 
         initAuditLogModal();
 
@@ -327,6 +332,212 @@ public class DashboardController {
             applyUserFilter();
         }, err -> {
         });
+        refreshResetRequestCount();
+    }
+
+    private void refreshResetRequestCount() {
+        if (!AuthorizationService.hasPermission(Permission.USER_UPDATE) || btnResetRequests == null) return;
+        AsyncUtil.runAsync(userService::listPendingResetRequests, list -> {
+            int n = list.size();
+            btnResetRequests.setText("Permintaan Reset (" + n + ")");
+            if (n > 0) {
+                btnResetRequests.setStyle("-fx-border-color: #F59E0B; -fx-background-color: #FFFBEB; -fx-text-fill: #92400E;");
+            } else {
+                btnResetRequests.setStyle("");
+            }
+        }, err -> {
+        });
+    }
+
+    @FXML
+    private void onOpenResetRequests() {
+        if (!AuthorizationService.hasPermission(Permission.USER_UPDATE)) return;
+        AsyncUtil.runAsync(userService::listPendingResetRequests, list -> {
+            showResetRequestsDialog(list);
+        }, err -> ConfirmDialog.error(tblUsers.getScene().getWindow(), "Gagal Memuat", err.getMessage()));
+    }
+
+    private void showResetRequestsDialog(List<PasswordResetRequestModel> requests) {
+        javafx.stage.Window owner = tblUsers.getScene().getWindow();
+        javafx.stage.Stage dialog = new javafx.stage.Stage(javafx.stage.StageStyle.TRANSPARENT);
+        dialog.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+        dialog.initOwner(owner);
+
+        Label lblTitle = new Label("Permintaan Reset Password");
+        lblTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0F172A;");
+        Label lblSub = new Label("Daftar akun Admin Operasional / Operator yang mengajukan reset kata sandi.");
+        lblSub.setWrapText(true);
+        lblSub.setStyle("-fx-font-size: 12.5px; -fx-text-fill: #64748B;");
+        VBox headText = new VBox(2, lblTitle, lblSub);
+        HBox.setHgrow(headText, Priority.ALWAYS);
+        Button btnClose = new Button("Tutup");
+        btnClose.setMinWidth(Region.USE_PREF_SIZE);
+        String closeBase = "-fx-background-color: #FFFFFF; -fx-text-fill: #334155; -fx-border-color: #CBD5E1; -fx-border-width: 1px; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 8px 16px; -fx-cursor: hand;";
+        String closeHover = "-fx-background-color: #F8FAFC; -fx-text-fill: #0F172A; -fx-border-color: #94A3B8; -fx-border-width: 1px; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 8px 16px; -fx-cursor: hand;";
+        btnClose.setStyle(closeBase);
+        btnClose.setOnMouseEntered(e -> btnClose.setStyle(closeHover));
+        btnClose.setOnMouseExited(e -> btnClose.setStyle(closeBase));
+        btnClose.setOnAction(e -> dialog.close());
+        HBox header = new HBox(12, headText, btnClose);
+        header.setAlignment(Pos.CENTER_LEFT);
+
+        VBox listContainer = new VBox(10);
+        if (requests.isEmpty()) {
+            Label empty = new Label("Tidak ada permintaan reset password yang menunggu.");
+            empty.setStyle("-fx-text-fill: #64748B; -fx-font-size: 13px; -fx-padding: 18px 0;");
+            listContainer.getChildren().add(empty);
+        } else {
+            for (PasswordResetRequestModel req : requests) {
+                Label lblNama = new Label(req.getFullName() + " (" + req.getEmail() + ")");
+                lblNama.setStyle("-fx-font-weight: bold; -fx-text-fill: #0F172A; -fx-font-size: 13px;");
+                String roleStr = req.getRoleCode() != null ? req.getRoleCode().getLabel() : "-";
+                String waktuStr = req.getRequestedAt() != null ? req.getRequestedAt().format(AUDIT_TIME_FMT) : "-";
+                String ket = roleStr + "  \u2022  " + waktuStr
+                        + (req.getReason() != null && !req.getReason().isBlank() ? "\nAlasan: " + req.getReason() : "");
+                Label lblInfo = new Label(ket);
+                lblInfo.setWrapText(true);
+                lblInfo.setStyle("-fx-text-fill: #475569; -fx-font-size: 12px;");
+                VBox infoBox = new VBox(3, lblNama, lblInfo);
+                HBox.setHgrow(infoBox, Priority.ALWAYS);
+
+                Button btnReject = new Button("Tolak");
+                btnReject.setMinWidth(Region.USE_PREF_SIZE);
+                btnReject.setStyle("-fx-background-color: #FFFFFF; -fx-text-fill: #DC2626; -fx-border-color: #FECACA; -fx-border-radius: 7px; -fx-background-radius: 7px; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 6px 12px; -fx-cursor: hand;");
+                btnReject.setOnAction(e -> {
+                    if (!ConfirmDialog.confirm(dialog, "Tolak Permintaan", "Tolak permintaan reset password untuk " + req.getEmail() + "?")) return;
+                    AsyncUtil.runBg(() -> {
+                        try { userService.rejectPasswordReset(req); } catch (Exception ex) { throw new RuntimeException(ex.getMessage(), ex); }
+                    }, () -> {
+                        dialog.close();
+                        refreshResetRequestCount();
+                        javafx.application.Platform.runLater(() ->
+                                ConfirmDialog.info(owner, "Ditolak", "Permintaan reset password ditolak."));
+                    }, err -> ConfirmDialog.error(dialog, "Gagal", err.getMessage()));
+                });
+
+                Button btnSetPass = new Button("Set Password Baru");
+                btnSetPass.setMinWidth(Region.USE_PREF_SIZE);
+                btnSetPass.setStyle("-fx-background-color: #0F2747; -fx-text-fill: #FFFFFF; -fx-background-radius: 7px; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 6px 12px; -fx-cursor: hand;");
+                btnSetPass.setOnAction(e -> {
+                    showSetResetPasswordDialog(dialog, req, () -> {
+                        dialog.close();
+                        loadUsers();
+                    });
+                });
+
+                HBox row = new HBox(10, infoBox, btnReject, btnSetPass);
+                row.setAlignment(Pos.CENTER_LEFT);
+                row.setStyle("-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-padding: 12px 14px;");
+                listContainer.getChildren().add(row);
+            }
+        }
+
+        ScrollPane sp = new ScrollPane(listContainer);
+        sp.setFitToWidth(true);
+        sp.setMaxHeight(360);
+        sp.setStyle("-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;");
+
+        VBox card = new VBox(16, header, sp);
+        card.setMinWidth(560);
+        card.setPrefWidth(620);
+        card.setMaxWidth(660);
+        card.setPadding(new javafx.geometry.Insets(22, 24, 22, 24));
+        card.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-width: 1px; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.22), 26, 0.15, 0, 8);");
+
+        StackPane wrapper = new StackPane(card);
+        wrapper.setPadding(new javafx.geometry.Insets(24));
+        wrapper.setStyle("-fx-background-color: transparent;");
+
+        javafx.scene.Scene scene = new javafx.scene.Scene(wrapper);
+        scene.setFill(javafx.scene.paint.Color.TRANSPARENT);
+        scene.setOnKeyPressed(e -> {
+            if (e.getCode() == javafx.scene.input.KeyCode.ESCAPE) dialog.close();
+        });
+        dialog.setScene(scene);
+        dialog.setOnShown(e -> {
+            dialog.setX(owner.getX() + (owner.getWidth() - dialog.getWidth()) / 2.0);
+            dialog.setY(owner.getY() + (owner.getHeight() - dialog.getHeight()) / 2.0);
+        });
+        dialog.showAndWait();
+    }
+
+    private void showSetResetPasswordDialog(javafx.stage.Window owner, PasswordResetRequestModel req, Runnable onSuccess) {
+        javafx.stage.Stage dialog = new javafx.stage.Stage(javafx.stage.StageStyle.TRANSPARENT);
+        dialog.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+        dialog.initOwner(owner);
+
+        Label lblTitle = new Label("Atur Password Baru");
+        lblTitle.setStyle("-fx-font-size: 15.5px; -fx-font-weight: bold; -fx-text-fill: #0F172A;");
+        Label lblUser = new Label("Akun: " + req.getFullName() + " (" + req.getEmail() + ")");
+        lblUser.setStyle("-fx-font-size: 12.5px; -fx-text-fill: #64748B;");
+
+        PasswordField pf1 = new PasswordField();
+        pf1.setPromptText("Masukkan password baru");
+        PasswordField pf2 = new PasswordField();
+        pf2.setPromptText("Ulangi password baru");
+
+        Label lblErr = new Label();
+        lblErr.setWrapText(true);
+        lblErr.setVisible(false);
+        lblErr.setManaged(false);
+        lblErr.setStyle("-fx-text-fill: #DC2626; -fx-font-size: 12.5px; -fx-font-weight: bold;");
+
+        Button btnBatal = new Button("Batal");
+        btnBatal.setMinWidth(Region.USE_PREF_SIZE);
+        btnBatal.setStyle("-fx-background-color: #FFFFFF; -fx-text-fill: #334155; -fx-border-color: #CBD5E1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-font-weight: bold; -fx-padding: 8px 16px; -fx-cursor: hand;");
+        btnBatal.setOnAction(e -> dialog.close());
+
+        Button btnSimpan = new Button("Simpan Password Baru");
+        btnSimpan.setMinWidth(Region.USE_PREF_SIZE);
+        btnSimpan.setStyle("-fx-background-color: #0F2747; -fx-text-fill: #FFFFFF; -fx-background-radius: 8px; -fx-font-weight: bold; -fx-padding: 8px 16px; -fx-cursor: hand;");
+        btnSimpan.setOnAction(e -> {
+            lblErr.setVisible(false);
+            lblErr.setManaged(false);
+            btnSimpan.setDisable(true);
+            String p1 = pf1.getText();
+            String p2 = pf2.getText();
+            AsyncUtil.runBg(() -> {
+                try { userService.approvePasswordReset(req, p1, p2); } catch (Exception ex) { throw new RuntimeException(ex.getMessage(), ex); }
+            }, () -> {
+                btnSimpan.setDisable(false);
+                dialog.close();
+                onSuccess.run();
+                javafx.stage.Window mainWin = tblUsers.getScene() != null ? tblUsers.getScene().getWindow() : owner;
+                javafx.application.Platform.runLater(() ->
+                        ConfirmDialog.info(mainWin, "Password Diperbarui", "Password baru untuk " + req.getEmail() + " berhasil disimpan."));
+            }, err -> {
+                btnSimpan.setDisable(false);
+                lblErr.setText(err.getMessage());
+                lblErr.setVisible(true);
+                lblErr.setManaged(true);
+            });
+        });
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        HBox footer = new HBox(10, spacer, btnBatal, btnSimpan);
+        footer.setAlignment(Pos.CENTER_RIGHT);
+
+        VBox card = new VBox(12, lblTitle, lblUser, pf1, pf2, lblErr, footer);
+        card.setMinWidth(380);
+        card.setPrefWidth(420);
+        card.setPadding(new javafx.geometry.Insets(20, 22, 18, 22));
+        card.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-width: 1px; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.22), 26, 0.15, 0, 8);");
+
+        StackPane wrapper = new StackPane(card);
+        wrapper.setPadding(new javafx.geometry.Insets(24));
+        wrapper.setStyle("-fx-background-color: transparent;");
+        javafx.scene.Scene scene = new javafx.scene.Scene(wrapper);
+        scene.setFill(javafx.scene.paint.Color.TRANSPARENT);
+        scene.setOnKeyPressed(e -> {
+            if (e.getCode() == javafx.scene.input.KeyCode.ESCAPE) dialog.close();
+        });
+        dialog.setScene(scene);
+        dialog.setOnShown(e -> {
+            dialog.setX(owner.getX() + (owner.getWidth() - dialog.getWidth()) / 2.0);
+            dialog.setY(owner.getY() + (owner.getHeight() - dialog.getHeight()) / 2.0);
+        });
+        dialog.showAndWait();
     }
 
     private void applyUserFilter() {

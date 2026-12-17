@@ -41,7 +41,61 @@ public class SystemSettingRepository {
                 ps.executeUpdate();
             }
         }
+        String checkRecSql = "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS "
+                + "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'system_settings' AND COLUMN_NAME = 'superadmin_recovery_hash'";
+        boolean hasRecCol = false;
+        try (PreparedStatement ps = conn.prepareStatement(checkRecSql);
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                hasRecCol = rs.getInt(1) > 0;
+            }
+        }
+        if (!hasRecCol) {
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "ALTER TABLE system_settings ADD COLUMN superadmin_recovery_hash VARCHAR(255) NULL")) {
+                ps.executeUpdate();
+            }
+        }
         schemaChecked = true;
+    }
+
+    public String loadSuperAdminRecoveryHash() throws SQLException {
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            ensureSchema(conn);
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "SELECT superadmin_recovery_hash FROM system_settings WHERE setting_id = 1 LIMIT 1");
+                 ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("superadmin_recovery_hash");
+                }
+            }
+        }
+        return null;
+    }
+
+    public void saveSuperAdminRecoveryHash(String hash) throws SQLException {
+        AuthorizationService.requirePermission(Permission.SYSTEM_SETTINGS_UPDATE);
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            ensureSchema(conn);
+            conn.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = conn.prepareStatement(
+                        "UPDATE system_settings SET superadmin_recovery_hash = ? WHERE setting_id = 1")) {
+                    ps.setString(1, hash);
+                    ps.executeUpdate();
+                }
+                SessionManager s = SessionManager.getInstance();
+                userRepo.insertAuditLog(conn, s.getUserId(), s.getEmail(),
+                        "RECOVERY_KEY_UPDATE", "system_settings", "1",
+                        "Membuat / memperbarui kode pemulihan darurat Super Admin");
+                conn.commit();
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(true);
+            }
+        }
     }
 
     public int[] loadSystemStats() throws SQLException {
@@ -65,7 +119,7 @@ public class SystemSettingRepository {
                 + "report_city, signer_name, signer_title, toleransi_terlambat_menit, "
                 + "peringatan_kontrak_hari, peringatan_sertifikasi_hari, min_password_length, "
                 + "ambang_skor_spk, durasi_default_kontrak_bulan, max_lama_izin_hari, "
-                + "require_password_alphanumeric, max_login_attempts, lockout_minutes "
+                + "require_password_alphanumeric, max_login_attempts, lockout_minutes, superadmin_recovery_hash "
                 + "FROM system_settings WHERE setting_id = 1 LIMIT 1";
         try (Connection conn = DatabaseConnection.getConnection()) {
             ensureSchema(conn);
@@ -91,6 +145,8 @@ public class SystemSettingRepository {
                     m.setRequirePasswordAlphanumeric(rs.getInt("require_password_alphanumeric") == 1);
                     m.setMaxLoginAttempts(rs.getInt("max_login_attempts"));
                     m.setLockoutMinutes(rs.getInt("lockout_minutes"));
+                    String recHash = rs.getString("superadmin_recovery_hash");
+                    m.setRecoveryKeyConfigured(recHash != null && !recHash.isBlank());
                     return m;
                 }
             }

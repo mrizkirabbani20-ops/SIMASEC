@@ -19,6 +19,7 @@ public class SystemSettingModel {
     private boolean requirePasswordAlphanumeric = true;
     private int maxLoginAttempts = 5;
     private int lockoutMinutes = 15;
+    private boolean recoveryKeyConfigured = false;
 
     public String getCompanyName() { return companyName; }
     public void setCompanyName(String companyName) { this.companyName = companyName; }
@@ -73,4 +74,7 @@ public class SystemSettingModel {
 
     public int getLockoutMinutes() { return lockoutMinutes; }
     public void setLockoutMinutes(int lockoutMinutes) { this.lockoutMinutes = lockoutMinutes; }
+
+    public boolean isRecoveryKeyConfigured() { return recoveryKeyConfigured; }
+    public void setRecoveryKeyConfigured(boolean recoveryKeyConfigured) { this.recoveryKeyConfigured = recoveryKeyConfigured; }
 }

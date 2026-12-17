@@ -3,6 +3,8 @@ package com.mycompany.simasec.Service;
 import com.mycompany.simasec.Model.Permission;
 import com.mycompany.simasec.Model.SystemSettingModel;
 import com.mycompany.simasec.Repository.SystemSettingRepository;
+import com.mycompany.simasec.Utils.PasswordUtil;
+import java.security.SecureRandom;
 import java.sql.SQLException;
 
 /**
@@ -15,6 +17,24 @@ public class SystemSettingService {
 
     public int[] getSystemStats() throws SQLException {
         return repo.loadSystemStats();
+    }
+
+    public String regenerateSuperAdminRecoveryKey() throws SQLException {
+        AuthorizationService.requirePermission(Permission.SYSTEM_SETTINGS_UPDATE);
+        final String chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        SecureRandom rnd = new SecureRandom();
+        StringBuilder code = new StringBuilder("SEC");
+        for (int g = 0; g < 3; g++) {
+            code.append('-');
+            for (int i = 0; i < 4; i++) {
+                code.append(chars.charAt(rnd.nextInt(chars.length())));
+            }
+        }
+        String plainCode = code.toString();
+        String hash = PasswordUtil.hashPassword(plainCode);
+        repo.saveSuperAdminRecoveryHash(hash);
+        cached = null;
+        return plainCode;
     }
 
     public SystemSettingModel getSettingsForAdmin() throws SQLException {

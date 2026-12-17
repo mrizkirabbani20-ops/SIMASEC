@@ -3,9 +3,11 @@ package com.mycompany.simasec.Service;
 import com.mycompany.simasec.Core.SessionManager;
 import com.mycompany.simasec.Koneksi.DatabaseConnection;
 import com.mycompany.simasec.Model.AuditLogModel;
+import com.mycompany.simasec.Model.PasswordResetRequestModel;
 import com.mycompany.simasec.Model.Permission;
 import com.mycompany.simasec.Model.RoleCode;
 import com.mycompany.simasec.Model.UserModel;
+import com.mycompany.simasec.Repository.SystemSettingRepository;
 import com.mycompany.simasec.Repository.UserRepository;
 import com.mycompany.simasec.Utils.PasswordUtil;
 import java.sql.Connection;
@@ -259,6 +261,133 @@ public class UserService {
         }
         if (!password.equals(confirmPassword)) {
             throw new IllegalArgumentException("Konfirmasi password tidak sama.");
+        }
+    }
+
+    public void submitPasswordResetRequest(String email, String reason) throws SQLException {
+        if (email == null || email.trim().isEmpty() || !EMAIL_PATTERN.matcher(email.trim()).matches()) {
+            throw new IllegalArgumentException("Masukkan format email korporat yang valid.");
+        }
+        String cleanEmail = email.trim().toLowerCase();
+        String cleanReason = reason != null ? reason.trim() : "";
+        if (cleanReason.length() > 255) {
+            cleanReason = cleanReason.substring(0, 255);
+        }
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try {
+                UserModel u = userRepo.findByEmail(conn, cleanEmail);
+                if (u != null) {
+                    if (u.getRoleCode() == RoleCode.SUPERADMIN) {
+                        throw new IllegalArgumentException(
+                                "Akun Super Admin tidak dapat direset melalui permintaan biasa.\n"
+                                + "Gunakan tab 'Pemulihan Darurat Super Admin' dengan Kode Pemulihan.");
+                    }
+                    if (!"ACTIVE".equalsIgnoreCase(u.getAccountStatus())) {
+                        throw new IllegalArgumentException("Akun ini sedang nonaktif. Hubungi Super Admin secara langsung.");
+                    }
+                    userRepo.insertResetRequest(conn, u.getUserId(), u.getEmail(), cleanReason);
+                }
+                conn.commit();
+            } catch (RuntimeException | SQLException e) {
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(true);
+            }
+        }
+    }
+
+    public List<PasswordResetRequestModel> listPendingResetRequests() throws SQLException {
+        AuthorizationService.requirePermission(Permission.USER_UPDATE);
+        return userRepo.findPendingResetRequests();
+    }
+
+    public void approvePasswordReset(PasswordResetRequestModel req, String newPassword, String confirmPassword) throws SQLException {
+        AuthorizationService.requirePermission(Permission.USER_UPDATE);
+        if (req == null) {
+            throw new IllegalArgumentException("Permintaan tidak valid.");
+        }
+        validatePasswordPair(newPassword, confirmPassword, true);
+        String newHash = PasswordUtil.hashPassword(newPassword);
+        SessionManager session = SessionManager.getInstance();
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try {
+                userRepo.updatePasswordHash(conn, req.getUserId(), newHash);
+                userRepo.resolveResetRequest(conn, req.getRequestId(), "COMPLETED", session.getUserId());
+                userRepo.insertAuditLog(conn, session.getUserId(), session.getEmail(),
+                        "PASSWORD_RESET_ADMIN", "users", String.valueOf(req.getUserId()),
+                        "Mereset password akun " + req.getEmail() + " atas permintaan lupa password");
+                conn.commit();
+            } catch (RuntimeException | SQLException e) {
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(true);
+            }
+        }
+    }
+
+    public void rejectPasswordReset(PasswordResetRequestModel req) throws SQLException {
+        AuthorizationService.requirePermission(Permission.USER_UPDATE);
+        if (req == null) return;
+        SessionManager session = SessionManager.getInstance();
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try {
+                userRepo.resolveResetRequest(conn, req.getRequestId(), "REJECTED", session.getUserId());
+                userRepo.insertAuditLog(conn, session.getUserId(), session.getEmail(),
+                        "PASSWORD_RESET_REJECT", "users", String.valueOf(req.getUserId()),
+                        "Menolak permintaan reset password akun " + req.getEmail());
+                conn.commit();
+            } catch (RuntimeException | SQLException e) {
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(true);
+            }
+        }
+    }
+
+    public void recoverSuperAdminPassword(String email, String recoveryKey, String newPassword, String confirmPassword) throws SQLException {
+        if (email == null || email.trim().isEmpty() || !EMAIL_PATTERN.matcher(email.trim()).matches()) {
+            throw new IllegalArgumentException("Masukkan format email Super Admin yang valid.");
+        }
+        if (recoveryKey == null || recoveryKey.trim().isEmpty()) {
+            throw new IllegalArgumentException("Kode Pemulihan Darurat wajib diisi.");
+        }
+        validatePasswordPair(newPassword, confirmPassword, true);
+
+        String storedRecoveryHash = new SystemSettingRepository().loadSuperAdminRecoveryHash();
+        if (storedRecoveryHash == null || storedRecoveryHash.isBlank()) {
+            throw new IllegalArgumentException("Kode Pemulihan Darurat belum pernah dikonfigurasi oleh Super Admin.");
+        }
+        if (!PasswordUtil.verifyPassword(recoveryKey.trim().toUpperCase(), storedRecoveryHash)
+                && !PasswordUtil.verifyPassword(recoveryKey.trim(), storedRecoveryHash)) {
+            throw new IllegalArgumentException("Kode Pemulihan Darurat tidak valid.");
+        }
+
+        String cleanEmail = email.trim().toLowerCase();
+        String newHash = PasswordUtil.hashPassword(newPassword);
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try {
+                UserModel u = userRepo.findByEmail(conn, cleanEmail);
+                if (u == null || u.getRoleCode() != RoleCode.SUPERADMIN || !"ACTIVE".equalsIgnoreCase(u.getAccountStatus())) {
+                    throw new IllegalArgumentException("Email tidak terdaftar sebagai akun Super Admin aktif.");
+                }
+                userRepo.updatePasswordHash(conn, u.getUserId(), newHash);
+                userRepo.insertAuditLog(conn, u.getUserId(), u.getEmail(),
+                        "SUPERADMIN_RECOVERY_RESET", "users", String.valueOf(u.getUserId()),
+                        "Pemulihan password darurat Super Admin menggunakan Kode Pemulihan");
+                conn.commit();
+            } catch (RuntimeException | SQLException e) {
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(true);
+            }
         }
     }
 }

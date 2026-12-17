@@ -203,6 +203,16 @@
                 </GridPane>
 
                 <VBox spacing="6.0" styleClass="section-top-divider">
+                    <Label styleClass="field-label" text="Kode Pemulihan Darurat Super Admin" />
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label fx:id="lblRecoveryStatus" styleClass="badge, badge-warning" text="Belum Diatur" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnGenerateRecovery" onAction="#handleGenerateRecoveryKey" styleClass="btn-secondary" text="Buat / Perbarui Kode" />
+                    </HBox>
+                    <Label styleClass="field-hint" text="Digunakan jika Super Admin lupa password di halaman Login. Simpan kode di tempat aman." wrapText="true" />
+                </VBox>
+
+                <VBox spacing="6.0" styleClass="section-top-divider">
                     <Label styleClass="field-label" text="Informasi Sistem &amp; Basis Data" />
                     <HBox alignment="CENTER_LEFT" spacing="8.0">
                         <Label styleClass="field-hint" text="Versi Aplikasi: SIMASEC" />

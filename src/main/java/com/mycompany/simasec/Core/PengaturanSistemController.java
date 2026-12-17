@@ -32,10 +32,10 @@ public class PengaturanSistemController {
 
     private static final long MAX_LOGO_BYTES = 2L * 1024L * 1024L;
 
-    @FXML private Button btnSimpan, btnUploadLogo, btnHapusLogo;
+    @FXML private Button btnSimpan, btnUploadLogo, btnHapusLogo, btnGenerateRecovery;
     @FXML private StackPane icoKop, icoOps, icoSec;
     @FXML private ImageView imgLogo, imgPreviewLogo;
-    @FXML private Label lblNoLogo, lblPrevCompany, lblPrevAddress, lblPrevContact, lblDbStatus, lblAppVersion, lblSystemStats;
+    @FXML private Label lblNoLogo, lblPrevCompany, lblPrevAddress, lblPrevContact, lblDbStatus, lblAppVersion, lblSystemStats, lblRecoveryStatus;
     @FXML private TextField txtCompanyName, txtCompanyPhone, txtCompanyEmail, txtReportCity, txtSignerName, txtSignerTitle;
     @FXML private TextArea txtCompanyAddress;
     @FXML private TextField txtToleransiTelat, txtWarnKontrak, txtWarnSertifikat, txtAmbangSpk, txtDefaultKontrakBln, txtMaxLamaIzin;
@@ -96,9 +96,46 @@ public class PengaturanSistemController {
             updateKopPreview();
             lblDbStatus.setText("Terhubung ke database simasec (MySQL/MariaDB)");
             lblSystemStats.setText(stats[0] + " User Aktif  \u2022  " + stats[1] + " Catatan Audit Log");
+            updateRecoveryBadge(m.isRecoveryKeyConfigured());
         }, err -> {
             lblDbStatus.setText("Gagal memuat pengaturan: " + err.getMessage());
             ConfirmDialog.error(btnSimpan.getScene().getWindow(), "Gagal Memuat", err.getMessage());
+        });
+    }
+
+    private void updateRecoveryBadge(boolean configured) {
+        if (lblRecoveryStatus == null) return;
+        lblRecoveryStatus.getStyleClass().removeAll("badge-success", "badge-warning");
+        if (configured) {
+            lblRecoveryStatus.setText("Sudah Dikonfigurasi");
+            lblRecoveryStatus.getStyleClass().add("badge-success");
+        } else {
+            lblRecoveryStatus.setText("Belum Diatur");
+            lblRecoveryStatus.getStyleClass().add("badge-warning");
+        }
+    }
+
+    @FXML
+    private void handleGenerateRecoveryKey() {
+        if (!ConfirmDialog.confirm(btnGenerateRecovery.getScene().getWindow(),
+                "Buat Kode Pemulihan Darurat",
+                "Kode pemulihan lama (jika ada) akan diganti dengan kode baru.\nLanjutkan membuat Kode Pemulihan Darurat Super Admin?")) {
+            return;
+        }
+        btnGenerateRecovery.setDisable(true);
+        AsyncUtil.runAsync(settingService::regenerateSuperAdminRecoveryKey, plainCode -> {
+            btnGenerateRecovery.setDisable(false);
+            updateRecoveryBadge(true);
+            javafx.scene.input.ClipboardContent cc = new javafx.scene.input.ClipboardContent();
+            cc.putString(plainCode);
+            javafx.scene.input.Clipboard.getSystemClipboard().setContent(cc);
+            ConfirmDialog.info(btnGenerateRecovery.getScene().getWindow(),
+                    "Kode Pemulihan Darurat Dibuat",
+                    "Simpan kode berikut di tempat aman (sudah otomatis disalin ke clipboard):\n\n"
+                    + plainCode + "\n\nKode ini hanya ditampilkan satu kali dan digunakan untuk memulihkan akun Super Admin jika lupa password.");
+        }, err -> {
+            btnGenerateRecovery.setDisable(false);
+            ConfirmDialog.error(btnGenerateRecovery.getScene().getWindow(), "Gagal", err.getMessage());
         });
     }
 
