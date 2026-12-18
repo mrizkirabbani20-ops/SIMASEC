@@ -45,10 +45,14 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRMapCollectionDataSource;
+import net.sf.jasperreports.engine.design.JRDesignBand;
+import net.sf.jasperreports.engine.design.JRDesignStaticText;
+import net.sf.jasperreports.engine.design.JRDesignTextField;
 import net.sf.jasperreports.engine.design.JasperDesign;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
 import net.sf.jasperreports.engine.print.JRPrinterAWT;
 import net.sf.jasperreports.engine.type.OrientationEnum;
+import net.sf.jasperreports.engine.type.SplitTypeEnum;
 import net.sf.jasperreports.engine.xml.JRXmlLoader;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
@@ -275,13 +279,33 @@ public final class JasperReportUtil {
             design.setPageHeight(842);
             design.setColumnWidth(555);
             design.setOrientation(OrientationEnum.PORTRAIT);
+            for (JRBand band : design.getDetailSection().getBands()) {
+                if (band instanceof JRDesignBand) {
+                    ((JRDesignBand) band).setSplitType(SplitTypeEnum.PREVENT);
+                }
+            }
             for (JRBand band : design.getAllBands()) {
                 if (band == null) continue;
+                boolean isTableBand = (band == design.getColumnHeader())
+                        || java.util.Arrays.asList(design.getDetailSection().getBands()).contains(band);
                 for (JRElement el : band.getElements()) {
                     int newX = (int) Math.round(el.getX() * scaleX);
                     int newW = (int) Math.max(1, Math.round(el.getWidth() * scaleX));
                     el.setX(newX);
                     el.setWidth(newW);
+                    if (isTableBand) {
+                        if (el instanceof JRDesignTextField) {
+                            JRDesignTextField tf = (JRDesignTextField) el;
+                            tf.setFontSize(7.5f);
+                            tf.getLineBox().setLeftPadding(3);
+                            tf.getLineBox().setRightPadding(3);
+                        } else if (el instanceof JRDesignStaticText) {
+                            JRDesignStaticText st = (JRDesignStaticText) el;
+                            st.setFontSize(7.5f);
+                            st.getLineBox().setLeftPadding(3);
+                            st.getLineBox().setRightPadding(3);
+                        }
+                    }
                 }
             }
             compiled = JasperCompileManager.compileReport(design);

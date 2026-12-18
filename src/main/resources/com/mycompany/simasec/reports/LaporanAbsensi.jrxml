@@ -157,7 +157,7 @@
         </band>
     </columnHeader>
     <detail>
-        <band height="22" splitType="Stretch">
+        <band height="22" splitType="Prevent">
             <textField textAdjust="StretchHeight" isBlankWhenNull="true">
                 <reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="45" height="22"/>
                 <box topPadding="4" leftPadding="6" bottomPadding="4" rightPadding="6">
