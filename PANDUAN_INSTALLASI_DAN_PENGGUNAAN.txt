@@ -1,0 +1,218 @@
+================================================================================
+  SIMASEC v2.0.0 - Sistem Informasi Manajemen Security
+  PANDUAN INSTALASI DATABASE & PENGGUNAAN APLIKASI
+================================================================================
+
+Daftar Isi:
+  1. Kebutuhan Sistem
+  2. Instalasi Aplikasi
+  3. Instalasi & Konfigurasi Database MySQL
+  4. Konfigurasi Koneksi Database (Opsional / Jaringan)
+  5. Akun Pengguna & Hak Akses
+  6. Panduan Penggunaan Aplikasi
+  7. Struktur Folder Penting
+  8. Pemecahan Masalah Umum
+
+--------------------------------------------------------------------------------
+1. KEBUTUHAN SISTEM
+--------------------------------------------------------------------------------
+- Sistem Operasi : Windows 10 / Windows 11 (64-bit)
+- Java           : TIDAK perlu install manual (sudah dibundel di dalam installer)
+- Database       : MySQL Server / MariaDB (misal lewat XAMPP, Laragon, atau
+                   MySQL Server standalone)
+
+--------------------------------------------------------------------------------
+2. INSTALASI APLIKASI
+--------------------------------------------------------------------------------
+1. Jalankan file installer: SIMASEC-2.0.0.exe
+2. Pilih lokasi instalasi yang dapat ditulis oleh pengguna, misalnya:
+     - Default (direkomendasikan): %LOCALAPPDATA%\SIMASEC\
+     - Atau folder khusus: C:\SIMASEC\ atau D:\SIMASEC\
+   (Hindari memasang di C:\Program Files\ agar fitur upload foto dan dokumen
+   tidak terhalang izin tulis Windows.)
+3. Setelah instalasi selesai, folder aset berikut sudah otomatis tersedia di
+   dalam folder instalasi:
+     - database\             (berisi file simasec.sql & folder migrations)
+     - foto_profil\
+     - logo_perusahaan\
+     - dokumen_izin\
+     - dokumen_kontrak\
+     - dokumen_sertifikat\
+     - PANDUAN_INSTALLASI_DAN_PENGGUNAAN.txt
+4. Shortcut SIMASEC akan otomatis dibuat di Desktop dan Start Menu.
+
+--------------------------------------------------------------------------------
+3. INSTALASI & KONFIGURASI DATABASE MYSQL
+--------------------------------------------------------------------------------
+Pastikan MySQL Server sudah terpasang dan dalam keadaan AKTIF (Running).
+
+Cara A - Menggunakan phpMyAdmin (XAMPP / Laragon):
+1. Jalankan MySQL dari panel XAMPP/Laragon, lalu buka http://localhost/phpmyadmin
+2. Klik "New" / "Baru" di panel kiri.
+3. Masukkan nama database: simasec
+   (Collation boleh dibiarkan default / utf8mb4_general_ci), lalu klik "Create".
+4. Klik database "simasec" yang baru dibuat.
+5. Buka tab "Import".
+6. Klik "Choose File" / "Browse", lalu pilih file:
+     <folder-instalasi-SIMASEC>\database\simasec.sql
+7. Scroll ke bawah lalu klik "Import" / "Go" dan tunggu sampai selesai.
+
+Cara B - Menggunakan MySQL Command Line (CLI):
+1. Buka Command Prompt / PowerShell.
+2. Buat database:
+     mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS simasec;"
+   (Jika root tidak memakai password, hilangkan -p)
+3. Import file SQL:
+     mysql -u root -p simasec < "C:\SIMASEC\database\simasec.sql"
+   (Sesuaikan path dengan lokasi instalasi Anda)
+
+Catatan Upgrade:
+Jika Anda memperbarui database versi lama (bukan instalasi baru), skrip migrasi
+tersedia di folder database\migrations\ dan dijalankan berurutan (01 s.d. 05).
+
+--------------------------------------------------------------------------------
+4. KONFIGURASI KONEKSI DATABASE (OPSIONAL / JARINGAN)
+--------------------------------------------------------------------------------
+Secara default, SIMASEC terhubung ke database lokal dengan konfigurasi:
+  - URL      : jdbc:mysql://localhost:3306/simasec?useSSL=false&serverTimezone=Asia/Jakarta&allowPublicKeyRetrieval=true
+  - User     : root
+  - Password : (kosong)
+
+Jika MySQL Anda memakai password atau berada di komputer/server lain, Anda dapat
+mengubahnya melalui Environment Variables Windows (tanpa ubah kode):
+  - SIMASEC_DB_URL      : jdbc:mysql://IP_SERVER:3306/simasec?useSSL=false&serverTimezone=Asia/Jakarta&allowPublicKeyRetrieval=true
+  - SIMASEC_DB_USER     : username_mysql
+  - SIMASEC_DB_PASSWORD : password_mysql
+
+Langkah menambah Environment Variable di Windows:
+1. Tekan tombol Windows, ketik "Environment Variables", pilih
+   "Edit the system environment variables".
+2. Klik tombol "Environment Variables...".
+3. Pada bagian "User variables" (atau "System variables"), klik "New...".
+4. Isi Variable name dan Variable value sesuai tabel di atas, lalu klik OK.
+5. Tutup dan buka ulang aplikasi SIMASEC.
+
+--------------------------------------------------------------------------------
+5. AKUN PENGGUNA & HAK AKSES
+--------------------------------------------------------------------------------
+File database\simasec.sql sudah memuat 3 akun awal. Login dapat menggunakan
+Email Perusahaan ATAU Username Alias:
+
+1) SUPERADMIN
+   - Nama     : Super Admin Default
+   - Email    : superadmin@simasec.id
+   - Alias    : superadmin
+   - Akses    : Akses penuh ke seluruh modul (Master Data & Kriteria SPK,
+                Operasional, Persetujuan Izin, Dokumen, Laporan, Manajemen
+                Pengguna, Audit Log, dan Pengaturan Sistem).
+
+2) ADMIN_OPERASIONAL
+   - Nama     : Admin Operasional
+   - Email    : operasional@simasec.id
+   - Alias    : admin
+   - Akses    : Kelola Master Data (Kriteria SPK hanya baca), Operasional &
+                Persetujuan Izin, Dokumen, serta Laporan (Lihat/Export/Cetak).
+                Tidak dapat mengelola pengguna atau pengaturan sistem.
+
+3) OPERATOR
+   - Nama     : Bagus Pratama
+   - Email    : operator@simasec.id
+   - Alias    : petugas
+   - Akses    : Baca Dashboard, Master Data, Penempatan, Jadwal, Dokumen, dan
+                Laporan. Dapat melihat & menambah data Absensi dan Pengajuan
+                Izin (tanpa edit, hapus, atau approval).
+
+Catatan Password:
+Password disimpan terenkripsi (PBKDF2) di tabel `users`. Gunakan password yang
+diberikan oleh administrator sistem Anda. Fitur lupa/reset password tersedia
+melalui halaman Login (permintaan reset ke Super Admin atau Recovery Key).
+
+--------------------------------------------------------------------------------
+6. PANDUAN PENGGUNAAN APLIKASI
+--------------------------------------------------------------------------------
+Alur kerja umum penggunaan SIMASEC:
+
+1. Login
+   - Buka SIMASEC dari shortcut Desktop / Start Menu.
+   - Masukkan email perusahaan atau username alias beserta password.
+   - Centang "Remember Me" jika ingin menyimpan username di perangkat ini.
+
+2. Dashboard Operasional
+   - Menampilkan ringkasan KPI, progres absensi harian, status personel,
+     peringatan kontrak/sertifikasi yang akan habis, jadwal shift hari ini,
+     dan aktivitas terbaru.
+
+3. Master Data (Sidebar kiri)
+   - Lengkapi data awal secara berurutan:
+     a. Klien & Lokasi Kerja
+     b. Jabatan & Shift
+     c. Data Security (beserta foto profil)
+     d. Kriteria SPK (dikelola oleh Super Admin)
+     e. Penilaian Kompetensi personel
+
+4. Rekomendasi Penempatan (SPK SAW) & Penempatan
+   - Gunakan menu Rekomendasi Penempatan untuk melihat peringkat personel
+     terbaik berdasarkan metode Simple Additive Weighting (SAW).
+   - Simpan hasil penempatan resmi di menu Penempatan.
+
+5. Jadwal Shift, Absensi, & Pengajuan Izin
+   - Atur jadwal shift personel pada menu Jadwal.
+   - Catat kehadiran harian di menu Absensi.
+   - Ajukan dan proses persetujuan cuti/izin (dengan lampiran dokumen) di
+     menu Pengajuan Izin.
+
+6. Dokumen (Kontrak & Sertifikasi)
+   - Kelola masa berlaku Kontrak Kerja dan Sertifikasi Security.
+   - Sistem memberi peringatan otomatis sebelum masa berlaku habis
+     (60 hari untuk kontrak, 90 hari untuk sertifikasi).
+
+7. Pusat Laporan
+   - Tersedia 7 modul laporan: Data Security, Penempatan, Jadwal, Absensi,
+     Izin & Cuti, Dokumen, dan Kinerja.
+   - Mendukung pratinjau JasperReports, cetak langsung, dan export CSV.
+
+8. Pengaturan Sistem (Super Admin)
+   - Sesuaikan profil perusahaan, logo, kota/pejabat penanda tangan laporan,
+     serta parameter operasional lainnya.
+
+--------------------------------------------------------------------------------
+7. STRUKTUR FOLDER PENTING
+--------------------------------------------------------------------------------
+Jangan menghapus folder berikut di dalam direktori instalasi SIMASEC:
+  - app\                : File program SIMASEC (.jar)
+  - runtime\            : Java Runtime bawaan
+  - foto_profil\        : Foto profil personel security
+  - logo_perusahaan\    : Logo perusahaan untuk aplikasi & laporan
+  - dokumen_izin\       : Lampiran surat izin/cuti
+  - dokumen_kontrak\    : Lampiran kontrak kerja
+  - dokumen_sertifikat\ : Lampiran sertifikat personel
+  - database\           : Skrip SQL instalasi & migrasi database
+
+Tips Backup:
+Secara berkala, backup database `simasec` (export SQL) sekaligus salin folder
+foto_profil\, logo_perusahaan\, dan dokumen_*\ agar data & lampiran aman.
+
+--------------------------------------------------------------------------------
+8. PEMECAHAN MASALAH UMUM
+--------------------------------------------------------------------------------
+- Gagal koneksi database saat Login:
+  * Pastikan service MySQL/MariaDB sudah Running di port 3306.
+  * Pastikan database `simasec` sudah dibuat dan `simasec.sql` sudah di-import.
+  * Jika MySQL memakai password atau IP berbeda, atur SIMASEC_DB_URL,
+    SIMASEC_DB_USER, dan SIMASEC_DB_PASSWORD (lihat bagian 4).
+
+- Upload foto/dokumen gagal (Access Denied):
+  * Pastikan SIMASEC tidak ter-install di C:\Program Files\.
+  * Pindahkan/install ulang ke %LOCALAPPDATA%\SIMASEC\ atau C:\SIMASEC\.
+
+- Aplikasi tidak menampilkan logo atau foto profil:
+  * Pastikan folder logo_perusahaan\ dan foto_profil\ berada satu folder
+    dengan SIMASEC.exe.
+
+- Aplikasi tidak bisa dijalankan setelah Windows Defender/SmartScreen muncul:
+  * Klik "More info" lalu "Run anyway" (muncul karena installer belum
+    memiliki tanda tangan digital/code signing komersial).
+
+================================================================================
+  SIMASEC - Security Management Information System
+================================================================================
