@@ -211,9 +211,9 @@ The seed data in `database/simasec.sql` includes the following accounts. `AuthRe
 
 | Role | Full Name | Corporate Email | Username Alias | Password | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `SUPERADMIN` | Super Admin Default | `superadmin@simasec.id` | `superadmin` | *PBKDF2-hashed in `simasec.sql` (replace with your password)* | `ACTIVE` |
-| `ADMIN_OPERASIONAL` | Admin Operasional | `operasional@simasec.id` | `admin` | *PBKDF2-hashed in `simasec.sql` (replace with your password)* | `ACTIVE` |
-| `OPERATOR` | Bagus Pratama | `operator@simasec.id` | `petugas` | *PBKDF2-hashed in `simasec.sql` (replace with your password)* | `ACTIVE` |
+| `SUPERADMIN` | Super Admin Default | `superadmin@simasec.id` | `superadmin` | *PBKDF2-hashed in `simasec.sql` (Password123!)* | `ACTIVE` |
+| `ADMIN_OPERASIONAL` | Admin Operasional | `operasional@simasec.id` | `admin` | *PBKDF2-hashed in `simasec.sql` (Password123!)* | `ACTIVE` |
+| `OPERATOR` | Bagus Pratama | `operator@simasec.id` | `petugas` | *PBKDF2-hashed in `simasec.sql` (Password123!)* | `ACTIVE` |
 
 > **Note:** Passwords are stored using PBKDF2 (`pbkdf2$65536$...`) in the `users` table. Super Admin can create, update, deactivate, or reset user accounts—as well as approve user password reset requests—from the **Dashboard** user management panel. A **Recovery Key** mechanism is also available for Super Admin password recovery from the Login screen.
 
