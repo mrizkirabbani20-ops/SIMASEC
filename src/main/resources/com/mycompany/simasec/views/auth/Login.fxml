@@ -54,7 +54,7 @@
                     <StackPane fx:id="icoFeature1" style="-fx-padding: 2px 0 0 0;" />
                     <VBox spacing="2.0" HBox.hgrow="ALWAYS">
                         <Label style="-fx-font-weight: bold; -fx-text-fill: #FFFFFF; -fx-font-size: 12.5px;" text="SPK Penempatan Metode SAW" wrapText="true" />
-                        <Label style="-fx-text-fill: #D5E3FF; -fx-font-size: 11.5px;" text="Rekomendasi penempatan personel otomatis berdasarkan 10 kriteria kompetensi &amp; profil area." wrapText="true" />
+                        <Label style="-fx-text-fill: #D5E3FF; -fx-font-size: 11.5px;" text="Rekomendasi penempatan personel otomatis berdasarkan bobot kriteria kompetensi &amp; profil area." wrapText="true" />
                     </VBox>
                 </HBox>
                 <HBox alignment="TOP_LEFT" spacing="10.0">
